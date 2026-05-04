@@ -107,11 +107,11 @@ export default async function OrderDetailPage({
   const currency = order.totalPriceSet.shopMoney.currencyCode;
 
   return (
-    <div className="p-6 lg:p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <div className="flex items-start justify-between mb-6">
-        <div>
-          <div className="flex items-center gap-3 mb-2">
+      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-6">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
             <Link
               href="/admin/orders"
               className="text-charcoal/50 hover:text-charcoal transition-colors"
@@ -130,7 +130,7 @@ export default async function OrderDetailPage({
                 />
               </svg>
             </Link>
-            <h1 className="text-2xl lg:text-3xl font-serif font-semibold text-charcoal">{order.name}</h1>
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-charcoal">{order.name}</h1>
             <StatusBadge
               status={order.displayFinancialStatus}
               type="financial"
@@ -149,7 +149,7 @@ export default async function OrderDetailPage({
           </div>
           <p className="text-charcoal/50 text-sm">{formatDate(order.createdAt)}</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <a
             href={`https://${process.env.SHOPIFY_STORE_DOMAIN}/admin/orders/${orderNumber}/refund`}
             target="_blank"
@@ -171,8 +171,8 @@ export default async function OrderDetailPage({
 
       {/* Test order banner */}
       {order.test && (
-        <div className="mb-6 px-5 py-4 bg-gold/10 border border-gold/30 rounded-2xl">
-          <div className="flex items-center gap-3">
+        <div className="mb-6 px-4 sm:px-5 py-4 bg-gold/10 border border-gold/30 rounded-2xl">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <svg
               className="w-5 h-5 text-saffron"
               fill="none"
@@ -197,7 +197,7 @@ export default async function OrderDetailPage({
               href={`https://${process.env.SHOPIFY_STORE_DOMAIN}/admin/settings/payments`}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-auto px-4 py-2 text-sm font-medium text-saffron border border-saffron/30 rounded-xl hover:bg-saffron/10 transition-colors"
+              className="sm:ml-auto px-4 py-2 text-sm font-medium text-saffron border border-saffron/30 rounded-xl hover:bg-saffron/10 transition-colors text-center"
             >
               View payment settings
             </a>
@@ -205,9 +205,9 @@ export default async function OrderDetailPage({
         </div>
       )}
 
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
         {/* Main content - 2 columns */}
-        <div className="col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-4 lg:space-y-6 min-w-0">
           {/* Fulfillment card */}
           <Card
             title={`${isFulfilled ? "Fulfilled" : "Unfulfilled"} (${lineItems.length})`}
@@ -465,7 +465,7 @@ export default async function OrderDetailPage({
         </div>
 
         {/* Sidebar - 1 column */}
-        <div className="space-y-6">
+        <div className="space-y-4 lg:space-y-6 min-w-0">
           {/* Notes */}
           <Card title="Notes">
             <EditNoteForm orderId={order.id} currentNote={order.note} />

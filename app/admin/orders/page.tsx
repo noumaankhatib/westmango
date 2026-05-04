@@ -105,7 +105,7 @@ function Pagination({
   const nextUrl = buildPaginationUrl(baseParams, pageInfo.endCursor, "after");
 
   return (
-    <div className="mt-4 flex items-center justify-between text-sm text-charcoal/50">
+    <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-charcoal/50">
       <p>
         Showing {currentCount} of {totalCount > 250 ? "250+" : totalCount} orders
       </p>
@@ -174,11 +174,11 @@ export default async function OrdersPage({
   const baseParams = { status, q };
 
   return (
-    <div className="p-6 lg:p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl lg:text-3xl font-serif font-semibold text-charcoal">Orders</h1>
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+        <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-charcoal">Orders</h1>
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <button className="px-4 py-2.5 text-sm font-medium text-charcoal bg-white border border-cream-200 rounded-xl hover:border-gold/40 hover:shadow-e1 transition-all">
             Export
           </button>
@@ -199,7 +199,7 @@ export default async function OrdersPage({
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1 mb-4 border-b border-cream-200">
+      <div className="flex items-center gap-1 mb-4 border-b border-cream-200 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
         <Link
           href="/admin/orders"
           className={`px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${
@@ -248,8 +248,8 @@ export default async function OrdersPage({
       </div>
 
       {/* Search and filters */}
-      <div className="flex items-center gap-3 mb-4">
-        <div className="relative flex-1 max-w-md">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
+        <div className="relative flex-1 min-w-[200px] max-w-md">
           <svg
             className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-charcoal/40"
             fill="none"
@@ -312,7 +312,8 @@ export default async function OrdersPage({
             </p>
           </div>
         ) : (
-          <table className="w-full">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[900px]">
             <thead>
               <tr className="border-b border-cream-100 bg-cream-50/50">
                 <th className="py-3 px-4 text-left">
@@ -350,6 +351,7 @@ export default async function OrdersPage({
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 

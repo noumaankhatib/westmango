@@ -22,11 +22,11 @@ export default async function AdminProductsPage() {
   }
 
   return (
-    <div className="p-6 lg:p-8">
-      <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+    <div className="p-4 sm:p-6 lg:p-8">
+      <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-serif font-semibold text-charcoal">Products</h1>
-          <p className="text-charcoal/60 mt-1">
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-charcoal">Products</h1>
+          <p className="text-sm sm:text-base text-charcoal/60 mt-1">
             Catalogue preview · manage inventory in store settings
           </p>
         </div>

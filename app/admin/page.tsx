@@ -18,14 +18,14 @@ function StatCard({
   highlight?: boolean;
 }) {
   const content = (
-    <div className={`relative bg-white border rounded-2xl p-6 transition-all hover:shadow-e2 group cursor-pointer ${
+    <div className={`relative bg-white border rounded-2xl p-4 sm:p-6 transition-all hover:shadow-e2 group cursor-pointer ${
       highlight ? "border-saffron/40" : "border-cream-200 hover:border-gold/40"
     }`}>
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm font-medium text-charcoal/60">{title}</p>
-          <p className="mt-2 text-3xl font-serif font-semibold text-charcoal">{value}</p>
-          {subtitle && <p className="mt-1 text-sm text-charcoal/50">{subtitle}</p>}
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-charcoal/60 truncate">{title}</p>
+          <p className="mt-2 text-2xl sm:text-3xl font-serif font-semibold text-charcoal break-words">{value}</p>
+          {subtitle && <p className="mt-1 text-xs sm:text-sm text-charcoal/50">{subtitle}</p>}
         </div>
         <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
           highlight 
@@ -99,15 +99,15 @@ export default async function AdminDashboard() {
   const orders = ordersData.orders;
 
   return (
-    <div className="p-6 lg:p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl lg:text-3xl font-serif font-semibold text-charcoal">Dashboard</h1>
-        <p className="text-charcoal/60 mt-1">Welcome back to your store admin</p>
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-charcoal">Dashboard</h1>
+        <p className="text-sm sm:text-base text-charcoal/60 mt-1">Welcome back to your store admin</p>
       </div>
 
       {/* Stats grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
         <StatCard
           title="Total Orders"
           value={stats.totalOrders}
@@ -234,34 +234,36 @@ export default async function AdminDashboard() {
             </p>
           </div>
         ) : (
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-cream-100 bg-cream-50/50">
-                <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
-                  Order
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
-                  Customer
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
-                  Status
-                </th>
-                <th className="py-3 px-4 text-right text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
-                  Total
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {orders.map((order) => (
-                <RecentOrderRow key={order.id} order={order} />
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px]">
+              <thead>
+                <tr className="border-b border-cream-100 bg-cream-50/50">
+                  <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
+                    Order
+                  </th>
+                  <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
+                    Customer
+                  </th>
+                  <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
+                    Status
+                  </th>
+                  <th className="py-3 px-4 text-right text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
+                    Total
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {orders.map((order) => (
+                  <RecentOrderRow key={order.id} order={order} />
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
       {/* Quick actions */}
-      <div className={`mt-8 grid grid-cols-1 ${env.hideShopifyLinks ? "md:grid-cols-1 max-w-md" : "md:grid-cols-3"} gap-4`}>
+      <div className={`mt-6 sm:mt-8 grid grid-cols-1 ${env.hideShopifyLinks ? "md:grid-cols-1 max-w-md" : "sm:grid-cols-2 lg:grid-cols-3"} gap-3 sm:gap-4`}>
         {!env.hideShopifyLinks && (
           <>
             <a
