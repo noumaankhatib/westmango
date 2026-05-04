@@ -33,7 +33,6 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-white/70">
               {[
                 ["#about", "About"],
-                ["#varieties", "Varieties"],
                 ["#farms", "Our Farms"],
                 ["#process", "Process"],
                 ["#packaging", "Shop"],

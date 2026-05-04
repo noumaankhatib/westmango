@@ -11,6 +11,9 @@ export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   isProduction: process.env.NODE_ENV === "production",
 
+  /** Hide direct Shopify admin links in the admin panel (set HIDE_SHOPIFY_LINKS=true) */
+  hideShopifyLinks: process.env.HIDE_SHOPIFY_LINKS === "true",
+
   shopify: {
     storeDomain: process.env.SHOPIFY_STORE_DOMAIN ?? "",
     storefrontAccessToken: process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN ?? "",

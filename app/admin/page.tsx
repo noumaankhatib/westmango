@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getOrders, getOrderStats, formatMoney } from "@/lib/shopify-admin";
+import { env } from "@/lib/env";
 
 function StatCard({
   title,
@@ -260,60 +261,64 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Quick actions */}
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a
-          href={`https://${process.env.SHOPIFY_STORE_DOMAIN}/admin/orders`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-4 p-5 bg-white border border-cream-200 rounded-2xl hover:border-gold/40 hover:shadow-e1 transition-all group cursor-pointer"
-        >
-          <div className="w-11 h-11 rounded-xl bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold/20 transition-colors">
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+      <div className={`mt-8 grid grid-cols-1 ${env.hideShopifyLinks ? "md:grid-cols-1 max-w-md" : "md:grid-cols-3"} gap-4`}>
+        {!env.hideShopifyLinks && (
+          <>
+            <a
+              href={`https://${process.env.SHOPIFY_STORE_DOMAIN}/admin/orders`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 p-5 bg-white border border-cream-200 rounded-2xl hover:border-gold/40 hover:shadow-e1 transition-all group cursor-pointer"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-              />
-            </svg>
-          </div>
-          <div>
-            <p className="font-medium text-charcoal">Store Settings</p>
-            <p className="text-sm text-charcoal/50">Advanced configuration</p>
-          </div>
-        </a>
+              <div className="w-11 h-11 rounded-xl bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold/20 transition-colors">
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </div>
+              <div>
+                <p className="font-medium text-charcoal">Store Settings</p>
+                <p className="text-sm text-charcoal/50">Advanced configuration</p>
+              </div>
+            </a>
 
-        <a
-          href={`https://${process.env.SHOPIFY_STORE_DOMAIN}/admin/products`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-4 p-5 bg-white border border-cream-200 rounded-2xl hover:border-gold/40 hover:shadow-e1 transition-all group cursor-pointer"
-        >
-          <div className="w-11 h-11 rounded-xl bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold/20 transition-colors">
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+            <a
+              href={`https://${process.env.SHOPIFY_STORE_DOMAIN}/admin/products`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 p-5 bg-white border border-cream-200 rounded-2xl hover:border-gold/40 hover:shadow-e1 transition-all group cursor-pointer"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
-              />
-            </svg>
-          </div>
-          <div>
-            <p className="font-medium text-charcoal">Manage Products</p>
-            <p className="text-sm text-charcoal/50">Add or edit products</p>
-          </div>
-        </a>
+              <div className="w-11 h-11 rounded-xl bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold/20 transition-colors">
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                  />
+                </svg>
+              </div>
+              <div>
+                <p className="font-medium text-charcoal">Manage Products</p>
+                <p className="text-sm text-charcoal/50">Add or edit products</p>
+              </div>
+            </a>
+          </>
+        )}
 
         <Link
           href="/"

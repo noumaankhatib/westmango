@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ReactNode } from "react";
 import { auth, signOut } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import { env } from "@/lib/env";
 
 interface AdminLayoutProps {
   children: ReactNode;
@@ -56,16 +57,20 @@ const NAV_ITEMS = [
 ];
 
 const SETTINGS_ITEMS = [
-  {
-    href: `https://${process.env.SHOPIFY_STORE_DOMAIN}/admin`,
-    label: "Store Settings",
-    external: true,
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-      </svg>
-    ),
-  },
+  ...(!env.hideShopifyLinks
+    ? [
+        {
+          href: `https://${process.env.SHOPIFY_STORE_DOMAIN}/admin`,
+          label: "Store Settings",
+          external: true,
+          icon: (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          ),
+        },
+      ]
+    : []),
   {
     href: "/",
     label: "View Store",

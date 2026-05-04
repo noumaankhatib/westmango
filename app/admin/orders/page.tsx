@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getOrders, formatMoney, formatDate, type OrderListItem, type OrdersPageInfo } from "@/lib/shopify-admin";
+import { env } from "@/lib/env";
 
 function StatusBadge({ status, type }: { status: string; type: "financial" | "fulfillment" }) {
   const getColors = () => {
@@ -181,17 +182,19 @@ export default async function OrdersPage({
           <button className="px-4 py-2.5 text-sm font-medium text-charcoal bg-white border border-cream-200 rounded-xl hover:border-gold/40 hover:shadow-e1 transition-all">
             Export
           </button>
-          <a
-            href={`https://${process.env.SHOPIFY_STORE_DOMAIN}/admin/orders`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2.5 text-sm font-medium text-white bg-gradient-to-b from-gold-300 to-gold rounded-xl hover:shadow-glow transition-all inline-flex items-center gap-2"
-          >
-            Advanced Options
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
+          {!env.hideShopifyLinks && (
+            <a
+              href={`https://${process.env.SHOPIFY_STORE_DOMAIN}/admin/orders`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2.5 text-sm font-medium text-white bg-gradient-to-b from-gold-300 to-gold rounded-xl hover:shadow-glow transition-all inline-flex items-center gap-2"
+            >
+              Advanced Options
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          )}
         </div>
       </div>
 

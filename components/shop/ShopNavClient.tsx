@@ -8,7 +8,6 @@ import Icon from "@/components/shop/Icon";
 
 const NAV_LINKS = [
   { href: "/shop", label: "Buy Mangoes" },
-  { href: "/#varieties", label: "Varieties" },
   { href: "/#farms", label: "Our Farms" },
   { href: "/#process", label: "Process" },
   { href: "/#b2b", label: "Business" },
