@@ -175,7 +175,7 @@ interface AdminFetchOptions {
   retries?: number;
 }
 
-async function adminFetch<T>(
+export async function adminFetch<T>(
   query: string,
   variables: Record<string, unknown> = {},
   options: AdminFetchOptions = {}
