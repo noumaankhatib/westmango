@@ -64,7 +64,6 @@ export default async function OrderDetailPage({
 
   const subtotal = order.subtotalPrice ? toCents(order.subtotalPrice.amount) : null;
   const shipping = order.totalShipping ? toCents(order.totalShipping.amount) : null;
-  const tax = order.totalTax ? toCents(order.totalTax.amount) : null;
   const total = toCents(order.totalPrice.amount);
 
   const addr = order.shippingAddress;
@@ -264,12 +263,6 @@ export default async function OrderDetailPage({
                     <dd className="text-charcoal">
                       {shipping === 0 ? "Free" : formatINR(shipping)}
                     </dd>
-                  </div>
-                )}
-                {tax !== null && tax > 0 && (
-                  <div className="flex justify-between">
-                    <dt className="text-charcoal/60">Tax</dt>
-                    <dd className="text-charcoal">{formatINR(tax)}</dd>
                   </div>
                 )}
                 <div className="flex justify-between pt-3 border-t border-cream-100 font-semibold">

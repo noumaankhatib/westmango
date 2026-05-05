@@ -44,7 +44,9 @@ function StatusBadge({
   };
 
   const sizeClasses =
-    size === "large" ? "px-3 py-1.5 text-sm" : "px-2.5 py-1 text-xs";
+    size === "large"
+      ? "px-2.5 py-1 text-xs sm:px-3 sm:py-1.5 sm:text-sm"
+      : "px-2.5 py-1 text-xs";
 
   return (
     <span
@@ -102,19 +104,20 @@ export default async function OrderDetailPage({
 
   const subtotal = parseFloat(order.subtotalPriceSet.shopMoney.amount);
   const shipping = parseFloat(order.totalShippingPriceSet.shopMoney.amount);
-  const tax = parseFloat(order.totalTaxSet.shopMoney.amount);
   const total = parseFloat(order.totalPriceSet.shopMoney.amount);
   const currency = order.totalPriceSet.shopMoney.currencyCode;
 
   return (
     <div className="p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-6">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+      <div className="mb-6 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          {/* Title row */}
+          <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/admin/orders"
-              className="text-charcoal/50 hover:text-charcoal transition-colors"
+              aria-label="Back to orders"
+              className="shrink-0 text-charcoal/50 hover:text-charcoal transition-colors"
             >
               <svg
                 className="w-5 h-5"
@@ -130,7 +133,12 @@ export default async function OrderDetailPage({
                 />
               </svg>
             </Link>
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-charcoal">{order.name}</h1>
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-charcoal truncate">
+              {order.name}
+            </h1>
+          </div>
+          {/* Badges row */}
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 sm:gap-2">
             <StatusBadge
               status={order.displayFinancialStatus}
               type="financial"
@@ -147,14 +155,15 @@ export default async function OrderDetailPage({
               </span>
             )}
           </div>
-          <p className="text-charcoal/50 text-sm">{formatDate(order.createdAt)}</p>
+          <p className="mt-2 text-charcoal/50 text-sm">{formatDate(order.createdAt)}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        {/* Actions row */}
+        <div className="flex items-center gap-2 sm:gap-3 lg:shrink-0">
           <a
             href={`https://${process.env.SHOPIFY_STORE_DOMAIN}/admin/orders/${orderNumber}/refund`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2.5 text-sm font-medium text-charcoal bg-white border border-cream-200 rounded-xl hover:border-gold/40 hover:shadow-e1 transition-all"
+            className="flex-1 lg:flex-none text-center px-4 py-2.5 text-sm font-medium text-charcoal bg-white border border-cream-200 rounded-xl hover:border-gold/40 hover:shadow-e1 transition-all"
           >
             Refund
           </a>
@@ -413,10 +422,6 @@ export default async function OrderDetailPage({
                 <span className="text-charcoal font-medium">
                   {formatMoney(shipping, currency)}
                 </span>
-              </div>
-              <div className="flex justify-between text-charcoal/60">
-                <span>Tax (IGST 18%)</span>
-                <span className="text-charcoal font-medium">{formatMoney(tax, currency)}</span>
               </div>
               <div className="flex justify-between pt-3 border-t border-cream-100 font-semibold text-charcoal">
                 <span>Total</span>

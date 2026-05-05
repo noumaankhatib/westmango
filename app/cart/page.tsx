@@ -76,17 +76,17 @@ export default async function CartPage() {
                   </div>
                   <div className="divide-y divide-cream-100">
                     {items.map((item) => (
-                      <article key={item.id} className="p-5 sm:p-6 flex gap-5 hover:bg-cream-50/30 transition-colors">
+                      <article key={item.id} className="p-4 sm:p-6 flex gap-3 sm:gap-5 hover:bg-cream-50/30 transition-colors">
                         <Link
                           href={`/shop/${item.product.slug}`}
-                          className="relative w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0 rounded-2xl overflow-hidden bg-gradient-to-br from-cream-50 to-cream-100 shadow-sm group"
+                          className="relative w-20 h-20 sm:w-32 sm:h-32 flex-shrink-0 rounded-xl sm:rounded-2xl overflow-hidden bg-gradient-to-br from-cream-50 to-cream-100 shadow-sm group"
                         >
                           {item.product.imageUrl ? (
                             <Image
                               src={item.product.imageUrl}
                               alt={item.product.name}
                               fill
-                              sizes="128px"
+                              sizes="(max-width: 640px) 80px, 128px"
                               className="object-cover group-hover:scale-105 transition-transform duration-300"
                             />
                           ) : (
@@ -126,7 +126,7 @@ export default async function CartPage() {
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-4 mt-4">
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-4">
                             <QtyStepper
                               lineId={item.id}
                               quantity={item.quantity}
@@ -196,7 +196,6 @@ export default async function CartPage() {
                           </span>
                         }
                       />
-                      <Row label="GST (5%)" value={formatINR(totals.taxCents)} />
                       <div className="border-t border-cream-100 pt-4 mt-4 flex justify-between font-bold text-lg">
                         <dt>Total</dt>
                         <dd className="font-serif text-2xl">{formatINR(totals.totalCents)}</dd>
@@ -265,7 +264,7 @@ function CartHeader({ itemCount }: { itemCount: number }) {
 
 function EmptyCart() {
   return (
-    <div className="bg-white rounded-3xl shadow-e2 p-12 sm:p-20 text-center mt-8 border border-cream-100/50">
+    <div className="bg-white rounded-3xl shadow-e2 p-8 sm:p-12 lg:p-20 text-center mt-8 border border-cream-100/50">
       <div className="mx-auto w-24 h-24 rounded-full bg-gradient-to-br from-gold-100 to-gold-200 flex items-center justify-center mb-6 shadow-lg shadow-gold/20">
         <Icon name="cart" className="w-12 h-12 text-gold-600" />
       </div>

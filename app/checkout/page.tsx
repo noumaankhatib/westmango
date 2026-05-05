@@ -165,7 +165,6 @@ export default async function CheckoutPage() {
                         </span>
                       }
                     />
-                    <Row label="GST (5%)" value={formatINR(totals.taxCents)} />
                   </dl>
 
                   <div className="flex justify-between font-bold text-lg mb-6">

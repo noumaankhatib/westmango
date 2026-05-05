@@ -34,7 +34,7 @@ export function formatINR(cents: number) {
   }).format(rupees);
 }
 
-export const TAX_RATE = 0.05; // GST 5% on processed food
+export const TAX_RATE = 0; // Fresh fruits are GST-exempt
 export const SHIPPING_FLAT_CENTS = 0; // Free delivery
 export const FREE_SHIPPING_THRESHOLD_CENTS = 0; // Free for all orders
 
