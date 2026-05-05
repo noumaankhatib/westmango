@@ -17,7 +17,7 @@ const QUOTES = [
   {
     avatar: "A",
     quote:
-      "Sent 50 boxes to our clients this Diwali. Every single person called back to ask where we got them. The packaging was impeccable.",
+      "Sent a few boxes to our clients as a season gift. Every single person called back to ask where we got them. The packaging was impeccable.",
     name: "Arjun Mehta",
     location: "Bengaluru",
     detail: "Corporate orders",

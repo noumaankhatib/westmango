@@ -52,6 +52,21 @@ export default function ShopNavClient({
     setSearchOpen(false);
   }, [pathname]);
 
+  // Lock body scroll + close on Escape while mobile menu is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
+
   // Click outside to close account dropdown
   useEffect(() => {
     function onClick(e: MouseEvent) {
@@ -70,6 +85,7 @@ export default function ShopNavClient({
     const fd = new FormData(e.currentTarget);
     const q = String(fd.get("q") ?? "").trim();
     setSearchOpen(false);
+    setMobileOpen(false);
     router.push(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
   }
 
@@ -91,7 +107,7 @@ export default function ShopNavClient({
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-3">
-          <nav className="backdrop-blur-xl bg-white/85 border border-cream-100/80 shadow-e1 rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between">
+          <nav className="bg-white border border-cream-200 shadow-e1 rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group cursor-pointer">
               <span className="relative inline-flex items-center justify-center w-9 h-9 rounded-full grad-gold-rich shadow-glow ring-1 ring-saffron/30">
@@ -99,11 +115,13 @@ export default function ShopNavClient({
                   <use href="#i-mango" />
                 </svg>
               </span>
-              <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-charcoal">
-                Aamrit
-              </span>
-              <span className="hidden md:inline-block ml-1 px-2 py-0.5 rounded-full bg-cream-100 text-saffron-700 text-[10px] font-semibold tracking-wider uppercase">
-                By Yeskay
+              <span className="flex flex-col leading-none">
+                <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-charcoal">
+                  Aamrit
+                </span>
+                <span className="mt-0.5 text-[9px] sm:text-[10px] font-semibold tracking-[0.18em] uppercase text-saffron-700/90">
+                  By Yeskay · Est. 1985
+                </span>
               </span>
             </Link>
 
@@ -258,7 +276,7 @@ export default function ShopNavClient({
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen((s) => !s)}
-                className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-cream-200 bg-white cursor-pointer"
+                className="lg:hidden relative z-50 inline-flex items-center justify-center w-10 h-10 rounded-full border border-cream-200 bg-white cursor-pointer active:scale-95 transition-transform"
               >
                 <Icon name={mobileOpen ? "close" : "menu"} className="w-5 h-5 text-charcoal" />
               </button>
@@ -277,7 +295,7 @@ export default function ShopNavClient({
               >
                 <form
                   onSubmit={onSearchSubmit}
-                  className="mt-2 backdrop-blur-xl bg-white/95 border border-cream-100 shadow-e1 rounded-2xl px-4 py-3 flex items-center gap-3"
+                  className="mt-2 bg-white border border-cream-200 shadow-e1 rounded-2xl px-4 py-3 flex items-center gap-3"
                 >
                   <Icon name="search" className="w-5 h-5 text-charcoal/50 flex-shrink-0" />
                   <input
@@ -307,7 +325,7 @@ export default function ShopNavClient({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2 }}
-                className="lg:hidden mt-2 backdrop-blur-xl bg-white/95 border border-cream-100 shadow-e2 rounded-2xl p-4"
+                className="lg:hidden mt-2 bg-white border border-cream-200 shadow-e2 rounded-2xl p-4"
               >
                 <form onSubmit={onSearchSubmit} className="flex items-center gap-2 mb-3 px-3 py-2 rounded-xl bg-cream-50 border border-cream-100">
                   <Icon name="search" className="w-4 h-4 text-charcoal/50" />
@@ -323,6 +341,7 @@ export default function ShopNavClient({
                     <li key={l.href}>
                       <Link
                         href={l.href}
+                        onClick={() => setMobileOpen(false)}
                         className="flex items-center justify-between rounded-lg px-3 py-3 hover:bg-cream-100 transition-colors"
                       >
                         <span>{l.label}</span>
@@ -340,12 +359,12 @@ export default function ShopNavClient({
                         <p className="text-xs text-charcoal/60 truncate">{user.email}</p>
                       </div>
                       {user.isAdmin && (
-                        <Link href="/admin" className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-cream-100">
+                        <Link href="/admin" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-cream-100">
                           <Icon name="spark" className="w-4 h-4 text-saffron" />
                           <span className="text-sm text-saffron font-medium">Admin</span>
                         </Link>
                       )}
-                      <Link href="/account" className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-cream-100">
+                      <Link href="/account" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-cream-100">
                         <Icon name="package" className="w-4 h-4 text-charcoal/70" />
                         <span className="text-sm">My Account</span>
                       </Link>
@@ -361,17 +380,17 @@ export default function ShopNavClient({
                     </>
                   ) : (
                     <>
-                      <Link href="/account/login" className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-cream-100">
+                      <Link href="/account/login" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-cream-100">
                         <Icon name="user" className="w-4 h-4 text-saffron" />
                         <span className="text-sm text-saffron font-medium">Sign in</span>
                       </Link>
-                      <Link href="/account/register" className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-cream-100">
+                      <Link href="/account/register" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-cream-100">
                         <Icon name="spark" className="w-4 h-4 text-charcoal/70" />
                         <span className="text-sm">Create account</span>
                       </Link>
                     </>
                   )}
-                  <Link href="/cart" className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-cream-100">
+                  <Link href="/cart" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-cream-100">
                     <Icon name="cart" className="w-4 h-4 text-charcoal/70" />
                     <span className="text-sm">Cart {cartCount > 0 ? `(${cartCount})` : ""}</span>
                   </Link>
