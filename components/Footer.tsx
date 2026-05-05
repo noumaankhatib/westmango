@@ -3,7 +3,7 @@ export default function Footer() {
   return (
     <footer className="grad-charcoal text-white/80 relative overflow-hidden">
       <span className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-32 lg:pb-16">
         <div className="grid md:grid-cols-12 gap-10">
           <div className="md:col-span-5">
             <a href="#top" className="flex items-center gap-2.5 cursor-pointer">

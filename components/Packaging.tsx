@@ -159,23 +159,25 @@ export default function Packaging({ products }: PackagingProps) {
                     </div>
                   </div>
 
-                  <div className="flex min-h-0 flex-1 flex-col p-5">
+                  <div className="flex min-h-0 flex-1 flex-col p-5 sm:p-6">
                     <h3 className="font-serif text-lg font-semibold text-charcoal">{product.name}</h3>
-                    <div className="mt-2 flex items-baseline justify-between gap-2">
+                    <div className="mt-3 flex items-baseline justify-between gap-3">
                       <p className="text-sm leading-snug text-charcoal/70">12 mangoes per box</p>
                       <span className="shrink-0 font-serif text-xl font-bold text-saffron">
                         {formatPrice(product.priceCents)}
                       </span>
                     </div>
-                    <span
-                      aria-hidden="true"
-                      className="mt-auto pt-4 inline-flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold text-white pointer-events-none btn-gold"
-                    >
-                      Order Now
-                      <svg className="w-3.5 h-3.5" aria-hidden="true">
-                        <use href="#i-arrow" />
-                      </svg>
-                    </span>
+                    <div className="mt-auto pt-5">
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white pointer-events-none btn-gold"
+                      >
+                        Order Now
+                        <svg className="w-3.5 h-3.5" aria-hidden="true">
+                          <use href="#i-arrow" />
+                        </svg>
+                      </span>
+                    </div>
                   </div>
                 </Link>
               </motion.article>
@@ -239,16 +241,16 @@ export default function Packaging({ products }: PackagingProps) {
             </div>
 
             {/* ── Body ── */}
-            <div className="p-5 flex-1 flex flex-col">
+            <div className="p-5 sm:p-6 flex-1 flex flex-col">
               <h3 className="font-serif text-2xl text-charcoal leading-tight">
                 Need more?
               </h3>
-              <p className="text-charcoal/70 text-xs mt-1.5 leading-relaxed">
+              <p className="text-charcoal/70 text-xs mt-2 leading-relaxed">
                 Container loads, private labelling &amp; export shipments via Westmango Agro
                 Export.
               </p>
 
-              <ul className="mt-3 space-y-1.5">
+              <ul className="mt-4 space-y-2">
                 {[
                   "Custom packing",
                   "Private / white-label",
@@ -268,15 +270,17 @@ export default function Packaging({ products }: PackagingProps) {
                 ))}
               </ul>
 
-              <a
-                href="#b2b"
-                className="mt-4 w-full inline-flex justify-center items-center gap-2 bg-leaf hover:bg-leaf-600 text-white text-sm font-semibold py-2.5 rounded-full cursor-pointer transition-colors shadow-e1"
-              >
-                Bulk Inquiry
-                <svg className="w-3.5 h-3.5" aria-hidden="true">
-                  <use href="#i-arrow" />
-                </svg>
-              </a>
+              <div className="mt-auto pt-5">
+                <a
+                  href="#b2b"
+                  className="w-full inline-flex justify-center items-center gap-2 bg-leaf hover:bg-leaf-600 text-white text-sm font-semibold px-5 py-3 rounded-full cursor-pointer transition-colors shadow-e1"
+                >
+                  Bulk Inquiry
+                  <svg className="w-3.5 h-3.5" aria-hidden="true">
+                    <use href="#i-arrow" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </motion.article>
         </motion.div>
