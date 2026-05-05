@@ -13,13 +13,21 @@ export default async function CustomerDetailPage({
   const { id: rawId } = await params;
   const id = decodeURIComponent(rawId);
 
-  // Accept GID, numeric legacy ID, or email
+  // Accept exactly one of: numeric legacy ID, full Customer GID, or email.
+  // Anything else 404s before reaching Shopify.
+  const isNumericId = /^[0-9]+$/.test(id);
+  const isGid = /^gid:\/\/shopify\/Customer\/[0-9]+$/.test(id);
+  const isEmail = /^[^\s"\\@]+@[^\s"\\@]+\.[^\s"\\@]+$/.test(id);
+
   let customer;
-  if (id.includes("@")) {
+  if (isEmail) {
     customer = await getCustomerByEmail(id);
+  } else if (isGid) {
+    customer = await getCustomer(id);
+  } else if (isNumericId) {
+    customer = await getCustomer(`gid://shopify/Customer/${id}`);
   } else {
-    const gid = id.startsWith("gid://") ? id : `gid://shopify/Customer/${id}`;
-    customer = await getCustomer(gid);
+    notFound();
   }
   if (!customer) {
     notFound();

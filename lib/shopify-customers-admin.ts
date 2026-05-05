@@ -222,6 +222,11 @@ export async function getCustomer(id: string): Promise<CustomerDetail | null> {
 }
 
 export async function getCustomerByEmail(email: string): Promise<CustomerDetail | null> {
+  // Reject anything that isn't a plausible email before composing the search
+  // filter — prevents injecting extra search clauses (e.g. "OR email:*").
+  if (!/^[^\s"\\@]+@[^\s"\\@]+\.[^\s"\\@]+$/.test(email)) return null;
+  const safeEmail = email.replace(/["\\]/g, "\\$&");
+
   const query = `
     query CustomerByEmail($query: String!) {
       customers(first: 1, query: $query) {
@@ -236,7 +241,7 @@ export async function getCustomerByEmail(email: string): Promise<CustomerDetail 
 
   try {
     const data = await adminFetch<any>(query, {
-      query: `email:${email}`,
+      query: `email:"${safeEmail}"`,
     });
     const node = data.customers.edges[0]?.node;
     if (!node) return null;
