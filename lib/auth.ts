@@ -36,9 +36,14 @@ export const authConfig: NextAuthConfig = {
       return `${baseUrl}/account`;
     },
     async jwt({ token, user }: { token: JWT; user?: User }) {
-      if (user?.email) {
-        (token as ExtendedJWT).isAdmin = ADMIN_EMAILS.includes(user.email.toLowerCase());
-      }
+      // On initial sign-in `user` is set; on subsequent calls only `token` is.
+      // Re-evaluate isAdmin from the current ADMIN_EMAILS list on every call so
+      // removing an email from the env immediately revokes admin without
+      // waiting for the token to expire.
+      const email = user?.email ?? (token.email as string | undefined);
+      (token as ExtendedJWT).isAdmin = email
+        ? ADMIN_EMAILS.includes(email.toLowerCase())
+        : false;
       return token;
     },
     async session({ session, token }: { session: Session; token: JWT }) {
