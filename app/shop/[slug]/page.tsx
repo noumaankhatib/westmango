@@ -315,14 +315,14 @@ export default async function ProductDetailPage({
                 <div className="absolute -top-6 -right-6 w-24 h-24 bg-gold-200/20 rounded-full blur-2xl" />
                 
                 <div className="relative">
-                  <div className="flex items-start justify-between gap-4 mb-5">
-                    <div>
+                  <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
+                    <div className="min-w-0">
                       <p className="text-xs text-charcoal/50 uppercase tracking-widest mb-2 font-medium">Price per dozen (12 mangoes)</p>
-                      <div className="flex items-baseline gap-3">
-                        <span className="font-serif text-5xl font-bold text-charcoal">
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <span className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal">
                           {formatINR(product.priceCents)}
                         </span>
-                        <span className="text-charcoal/40 text-lg line-through">
+                        <span className="text-charcoal/40 text-base sm:text-lg line-through">
                           {formatINR(Math.round(product.priceCents * 1.15))}
                         </span>
                       </div>
@@ -336,7 +336,7 @@ export default async function ProductDetailPage({
                   </div>
                   
                   {/* Quick specs */}
-                  <div className="grid grid-cols-3 gap-3 pt-5 border-t border-cream-200/50">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 pt-5 border-t border-cream-200/50">
                     <div className="text-center p-3 rounded-xl bg-white/60">
                       <svg className="w-5 h-5 text-gold mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />

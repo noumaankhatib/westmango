@@ -905,7 +905,7 @@ export function OrderActionsMenu({
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-56 bg-white border border-cream-200 rounded-xl shadow-e2 py-2 z-50">
+        <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-xs sm:w-56 bg-white border border-cream-200 rounded-xl shadow-e2 py-2 z-50">
           <div className="px-3 py-1.5 text-xs font-semibold text-charcoal/40 uppercase tracking-wider">
             Order Actions
           </div>

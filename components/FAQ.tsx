@@ -74,7 +74,7 @@ function FAQItem({
 export default function FAQ() {
   return (
     <section id="faq" className="relative bg-white">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-32">
         <motion.div
           initial="hidden"
           whileInView="show"

@@ -44,7 +44,7 @@ export default function Testimonials() {
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-100/40 rounded-full blur-3xl" />
       <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-orange-100/30 rounded-full blur-3xl" />
       
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-32">
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -58,7 +58,7 @@ export default function Testimonials() {
             </svg>
             <span className="text-xs sm:text-sm font-semibold text-amber-800 tracking-wide">Loved by Mango Families</span>
           </span>
-          <h2 className="mt-6 font-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-[1.08]">
+          <h2 className="mt-6 font-serif text-3xl sm:text-4xl lg:text-6xl text-charcoal leading-[1.08]">
             Words from our table{" "}
             <span className="relative inline-block">
               <span className="relative z-10 bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent">to yours.</span>

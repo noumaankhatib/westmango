@@ -179,7 +179,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: easing.out, delay: 1.1 }}
-            className="mt-7 sm:mt-9 grid grid-cols-4 gap-3 sm:gap-6 max-w-2xl"
+            className="mt-7 sm:mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 max-w-2xl"
           >
             {[
               { label: "Established", value: 1985, suffix: "" },

@@ -152,8 +152,8 @@ export default function BlogPage() {
                   Featured
                 </span>
               </div>
-              <div className="p-8 md:p-10 lg:p-12 flex flex-col justify-center">
-                <div className="flex items-center gap-3 mb-4">
+              <div className="p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-center">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-4">
                   <span className="px-3 py-1 rounded-full bg-leaf/10 text-leaf text-xs font-semibold">{BLOG_POSTS[0].category}</span>
                   <span className="text-xs text-charcoal/40">{BLOG_POSTS[0].date}</span>
                   <span className="text-xs text-charcoal/40">•</span>

@@ -152,7 +152,7 @@ export default function HarvestCalendar() {
           className="text-center max-w-3xl mx-auto"
         >
           <span className="gold-rule">Harvest Calendar</span>
-          <h2 className="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-[1.04] tracking-[-0.02em]">
+          <h2 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-6xl text-charcoal leading-[1.04] tracking-[-0.02em]">
             A short,{" "}
             <em className="grad-text-static not-italic font-semibold">glorious</em>{" "}
             season.
@@ -187,6 +187,12 @@ export default function HarvestCalendar() {
         >
           {/* Top accent bar */}
           <span className="absolute top-0 inset-x-12 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+
+          {/* Mobile scroll affordance — fades the right edge so users see there's more */}
+          <span
+            aria-hidden="true"
+            className="lg:hidden pointer-events-none absolute top-0 bottom-0 right-0 w-12 z-10 bg-gradient-to-l from-white via-white/60 to-transparent rounded-r-3xl"
+          />
 
           <div className="overflow-x-auto">
             <div className="min-w-[900px] p-6 sm:p-8 grid grid-cols-12 gap-2 lg:gap-3 relative">

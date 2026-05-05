@@ -31,7 +31,7 @@ export default function AddToCartForm({
   return (
     <div className="space-y-4">
       {/* Quantity selector */}
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <label className="text-sm font-medium text-charcoal/70">Quantity:</label>
         <div className="flex items-center bg-cream-50 rounded-xl border border-cream-200 overflow-hidden">
           <button

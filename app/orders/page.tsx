@@ -38,7 +38,7 @@ export default function OrdersPage() {
             </div>
           </header>
 
-          <div className="bg-white rounded-3xl shadow-e2 p-10 sm:p-16 text-center border border-cream-100/50">
+          <div className="bg-white rounded-3xl shadow-e2 p-8 sm:p-12 lg:p-16 text-center border border-cream-100/50">
             <div className="mx-auto w-24 h-24 rounded-full bg-gradient-to-br from-cream-50 to-cream-100 flex items-center justify-center mb-6 border border-cream-200">
               <Icon name="package" className="w-12 h-12 text-charcoal/30" />
             </div>

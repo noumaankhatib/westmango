@@ -300,7 +300,7 @@ const BRANDS: Brand[] = [
 export default function Brands() {
   return (
     <section className="relative bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-32">
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -309,7 +309,7 @@ export default function Brands() {
           className="text-center max-w-3xl mx-auto"
         >
           <span className="gold-rule">Yeskay Family of Brands</span>
-          <h2 className="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-[1.05]">
+          <h2 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-6xl text-charcoal leading-[1.05]">
             One farm group. Five brands.{" "}
             <span className="grad-text-static">One promise.</span>
           </h2>

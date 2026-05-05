@@ -56,7 +56,7 @@ export default function AccountTabs({ customer, orders, isAdmin = false, isCusto
   return (
     <div>
       {/* Tab Navigation */}
-      <div className="flex gap-1 p-1 bg-cream-100/50 rounded-xl mb-8">
+      <div className="flex gap-1 p-1 bg-cream-100/50 rounded-xl mb-8 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {tabs.map((tab) => {
           if (tab.adminOnly && !isAdmin) {
             return null;
@@ -70,7 +70,7 @@ export default function AccountTabs({ customer, orders, isAdmin = false, isCusto
               key={tab.id}
               onClick={() => !isDisabled && selectTab(tab.id)}
               disabled={isDisabled}
-              className={`flex-1 py-3 px-4 rounded-lg text-sm font-medium transition-all ${
+              className={`flex-shrink-0 sm:flex-1 py-3 px-4 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
                 isDisabled
                   ? "text-charcoal/30 cursor-not-allowed"
                   : activeTab === tab.id
@@ -157,7 +157,7 @@ export default function AccountTabs({ customer, orders, isAdmin = false, isCusto
             )}
 
             <form action={profileAction} className="space-y-5">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="firstName" className="block text-sm font-medium text-charcoal mb-2">
                     First name

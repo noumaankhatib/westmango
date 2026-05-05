@@ -84,7 +84,7 @@ export default function FarmLocations() {
           whileInView="show"
           viewport={viewportOnce}
           variants={staggerContainer(0.1)}
-          className="grid grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto mb-12"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto mb-12"
         >
           {[
             { label: "Acres", value: 600 },

@@ -49,7 +49,7 @@ function AnimatedLeafIcon() {
 export default function QualitySection() {
   return (
     <section className="relative bg-cream-50 overflow-hidden">
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-32">
         {/* Centered section heading */}
         <motion.div
           initial="hidden"
@@ -59,7 +59,7 @@ export default function QualitySection() {
           className="max-w-3xl mx-auto text-center"
         >
           <span className="gold-rule">The No-Carbide Promise</span>
-          <h2 className="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-[1.05]">
+          <h2 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-6xl text-charcoal leading-[1.05]">
             Why ours <em className="grad-text-static not-italic">taste different.</em>
           </h2>
           <p className="mt-5 text-charcoal/75 text-lg leading-relaxed">
