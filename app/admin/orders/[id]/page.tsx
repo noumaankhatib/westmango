@@ -326,9 +326,9 @@ export default async function OrderDetailPage({
                   const canCancel = fulfillment.status === "SUCCESS" || fulfillment.status === "PENDING";
                   return (
                     <div key={fulfillment.id} className="p-4 bg-leaf/5 border border-leaf/20 rounded-xl">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-2">
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-2">
                             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-leaf/10 text-leaf-700">
                               <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -386,7 +386,7 @@ export default async function OrderDetailPage({
                             <p className="text-sm text-charcoal/50 italic">No tracking information added</p>
                           )}
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 sm:shrink-0">
                           <UpdateTrackingForm
                             fulfillmentId={fulfillment.id}
                             currentCompany={tracking?.company}
