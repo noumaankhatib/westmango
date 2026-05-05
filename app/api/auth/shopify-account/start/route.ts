@@ -50,13 +50,14 @@ export async function GET(request: Request) {
 
   const jar = await cookies();
   const isProduction = process.env.NODE_ENV === "production";
-  
-  // Use 'none' sameSite for cross-site OAuth redirects (requires secure: true)
-  // This is needed because Shopify redirects back from a different domain
+
+  // Lax is reliably sent on top-level cross-site GET redirects (the OAuth
+  // callback flow), and avoids the third-party-cookie pitfalls of SameSite=None
+  // in Safari ITP / private mode that caused intermittent missing_verifier_cookie.
   const cookieOpts = {
     httpOnly: true as const,
     secure: isProduction,
-    sameSite: isProduction ? "none" as const : "lax" as const,
+    sameSite: "lax" as const,
     path: "/",
     maxAge: TRANSIT_MAX_AGE,
   };

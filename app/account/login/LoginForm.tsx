@@ -65,7 +65,14 @@ export default function LoginForm() {
       case "discovery_failed":
         return "Could not connect to authentication service. Please try again.";
       case "invalid_oauth_response":
-        return "Sign-in session expired or was tampered with. Please try again.";
+      case "state_mismatch":
+      case "missing_state_cookie":
+      case "missing_state_param":
+        return "Sign-in session expired. Please tap Continue with Google to start again.";
+      case "missing_verifier_cookie":
+        return "Your sign-in session expired before it completed. Please tap Continue with Google to start fresh — and make sure cookies are enabled.";
+      case "missing_code":
+        return "Sign-in was cancelled. Please try again.";
       default:
         return `Login failed: ${err}. Please try again.`;
     }
