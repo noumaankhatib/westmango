@@ -184,7 +184,7 @@ export default function CTASection() {
           </motion.a>
 
           <motion.a
-            href="https://wa.me/919999999999?text=Hi%20Aamrit%2C%20I%27d%20like%20to%20know%20more%20about%20your%20mangoes."
+            href="https://wa.me/919067865888?text=Hi%20Aamrit%2C%20I%27d%20like%20to%20know%20more%20about%20your%20mangoes."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-leaf hover:bg-leaf-600 text-white font-semibold px-7 py-4 rounded-full cursor-pointer text-base sm:text-lg shadow-lg transition-colors"

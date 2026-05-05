@@ -111,7 +111,7 @@ export default async function OrderSuccessPage({
         <p className="mt-8 text-sm text-charcoal/50">
           Questions about your order?{" "}
           <a 
-            href="https://wa.me/919876543210" 
+            href="https://wa.me/919067865888"
             target="_blank" 
             rel="noopener noreferrer"
             className="text-leaf hover:text-leaf-600 font-medium"

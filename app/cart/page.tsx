@@ -225,13 +225,13 @@ export default async function CartPage() {
                 <div className="bg-gradient-to-br from-cream-50 to-cream-100/50 rounded-2xl p-5 text-center border border-cream-200/50">
                   <p className="text-sm text-charcoal/70 mb-2">Need help with your order?</p>
                   <a 
-                    href="mailto:hello@aamrit.in" 
+                    href="mailto:fkazi37@gmail.com"
                     className="inline-flex items-center gap-2 text-gold-600 hover:text-gold-700 font-semibold text-sm transition-colors"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
-                    hello@aamrit.in
+                    fkazi37@gmail.com
                   </a>
                 </div>
               </aside>

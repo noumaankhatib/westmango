@@ -72,7 +72,7 @@ export default async function UnauthorizedPage() {
         {/* Help link */}
         <p className="mt-8 text-sm text-charcoal/50">
           Need admin access?{" "}
-          <a href="mailto:hello@aamrit.in" className="text-gold-600 hover:underline font-medium">
+          <a href="mailto:fkazi37@gmail.com" className="text-gold-600 hover:underline font-medium">
             Contact us
           </a>
         </p>

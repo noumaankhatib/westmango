@@ -21,7 +21,7 @@ export default function FloatingActions() {
 
       {/* WhatsApp floating button */}
       <motion.a
-        href="https://wa.me/919999999999?text=Hi%20Aamrit%2C%20I%27d%20like%20to%20order%20Alphonso%20mangoes."
+        href="https://wa.me/919067865888?text=Hi%20Aamrit%2C%20I%27d%20like%20to%20order%20Alphonso%20mangoes."
         aria-label="Chat on WhatsApp"
         target="_blank"
         rel="noopener noreferrer"

@@ -94,8 +94,8 @@ export default function OrdersPage() {
           <div className="mt-6 bg-white rounded-2xl p-5 text-center border border-cream-100 shadow-sm">
             <p className="text-sm text-charcoal/70">
               Need help with an order?{" "}
-              <a href="mailto:hello@aamrit.in" className="text-gold-600 hover:text-gold-700 font-semibold transition-colors">
-                hello@aamrit.in
+              <a href="mailto:fkazi37@gmail.com" className="text-gold-600 hover:text-gold-700 font-semibold transition-colors">
+                fkazi37@gmail.com
               </a>
             </p>
           </div>

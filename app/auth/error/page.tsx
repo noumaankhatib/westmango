@@ -72,7 +72,7 @@ export default function AuthErrorPage({
         {/* Help link */}
         <p className="mt-8 text-sm text-charcoal/50">
           Still having trouble?{" "}
-          <a href="mailto:hello@aamrit.in" className="text-gold-600 hover:underline font-medium">
+          <a href="mailto:fkazi37@gmail.com" className="text-gold-600 hover:underline font-medium">
             Contact support
           </a>
         </p>

@@ -708,7 +708,7 @@ export default async function ProductDetailPage({
                   </p>
                 </div>
                 <a 
-                  href="https://wa.me/919876543210?text=Hi%2C%20I%20have%20a%20question%20about%20your%20mangoes"
+                  href="https://wa.me/919067865888?text=Hi%2C%20I%20have%20a%20question%20about%20your%20mangoes"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-8 py-4 bg-white text-charcoal font-bold rounded-full shadow-xl hover:shadow-2xl hover:scale-105 transition-all"

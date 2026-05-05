@@ -65,8 +65,8 @@ export default function Footer() {
                 <svg className="w-4 h-4 text-gold shrink-0" aria-hidden="true">
                   <use href="#i-phone" />
                 </svg>
-                <a href="tel:+919999999999" className="hover:text-gold transition-colors">
-                  +91 99999 99999
+                <a href="tel:+919067865888" className="hover:text-gold transition-colors">
+                  +91 90678 65888
                 </a>
               </li>
               <li className="flex items-center gap-3">
@@ -74,31 +74,22 @@ export default function Footer() {
                   <use href="#i-mail" />
                 </svg>
                 <a
-                  href="mailto:hello@aamrit.farm"
+                  href="mailto:fkazi37@gmail.com"
                   className="hover:text-gold transition-colors"
                 >
-                  hello@aamrit.farm
+                  fkazi37@gmail.com
                 </a>
               </li>
             </ul>
 
             <div className="mt-5 flex items-center gap-3">
               <a
-                href="https://wa.me/919999999999"
+                href="https://wa.me/919067865888"
                 aria-label="WhatsApp"
                 className="w-10 h-10 rounded-full bg-leaf hover:bg-leaf-600 inline-flex items-center justify-center transition-colors cursor-pointer"
               >
                 <svg className="w-5 h-5 text-white" aria-hidden="true">
                   <use href="#i-whatsapp" />
-                </svg>
-              </a>
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-gold inline-flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <svg className="w-5 h-5 text-white" aria-hidden="true">
-                  <use href="#i-instagram" />
                 </svg>
               </a>
             </div>
