@@ -1,106 +1,145 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getProducts } from "@/lib/shopify";
-import { formatINR } from "@/lib/money";
+import { listProducts, productGidToLegacyId } from "@/lib/shopify-products-admin";
+import { formatMoney } from "@/lib/shopify-admin";
 
-export const revalidate = 60;
+const PAGE_SIZE = 25;
 
-function productGidToLegacyId(gid: string): string {
-  return gid.split("/").pop() ?? "";
+function buildPaginationUrl(
+  baseParams: { q?: string },
+  cursor: string | null,
+  direction: "after" | "before"
+): string {
+  const params = new URLSearchParams();
+  if (baseParams.q) params.set("q", baseParams.q);
+  if (cursor) params.set(direction, cursor);
+  const qs = params.toString();
+  return `/admin/products${qs ? `?${qs}` : ""}`;
 }
 
-export default async function AdminProductsPage() {
-  const domain = process.env.SHOPIFY_STORE_DOMAIN ?? "";
-  let products: Awaited<ReturnType<typeof getProducts>> = [];
-  let fetchError: string | null = null;
+function StatusBadge({ status }: { status: string }) {
+  const colors =
+    status === "ACTIVE"
+      ? "bg-leaf/10 text-leaf-700"
+      : status === "DRAFT"
+        ? "bg-cream-100 text-charcoal/60"
+        : "bg-red-50 text-red-600";
+  return (
+    <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${colors}`}>
+      {status.toLowerCase()}
+    </span>
+  );
+}
 
-  try {
-    products = await getProducts({ first: 50 });
-  } catch {
-    fetchError =
-      "Could not load products from Shopify. Check SHOPIFY_STORE_DOMAIN and SHOPIFY_STOREFRONT_ACCESS_TOKEN.";
-  }
+export default async function AdminProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; after?: string; before?: string }>;
+}) {
+  const { q, after, before } = await searchParams;
+
+  const { products, pageInfo } = await listProducts({
+    first: before ? undefined : PAGE_SIZE,
+    last: before ? PAGE_SIZE : undefined,
+    after: after || undefined,
+    before: before || undefined,
+    query: q,
+  });
+
+  const baseParams = { q };
+  const prevUrl = buildPaginationUrl(baseParams, pageInfo.startCursor, "before");
+  const nextUrl = buildPaginationUrl(baseParams, pageInfo.endCursor, "after");
 
   return (
     <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-charcoal">Products</h1>
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-charcoal">
+            Products
+          </h1>
           <p className="text-sm sm:text-base text-charcoal/60 mt-1">
-            Catalogue preview · manage inventory in store settings
+            Create, edit, and manage your catalogue
           </p>
         </div>
-        {domain && (
-          <a
-            href={`https://${domain}/admin/products`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-b from-gold-300 to-gold text-sm font-medium text-white hover:shadow-glow transition-all"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-              />
-            </svg>
-            Manage Products
-          </a>
-        )}
+        <Link
+          href="/admin/products/new"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-b from-gold-300 to-gold text-sm font-medium text-white hover:shadow-glow transition-all"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+          </svg>
+          Add product
+        </Link>
       </div>
 
-      {fetchError && (
-        <div className="mb-6 rounded-2xl border border-saffron/30 bg-gold/10 px-5 py-4 text-sm text-saffron">
-          {fetchError}
+      <form className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
+        <div className="relative flex-1 min-w-[200px] max-w-md">
+          <svg
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-charcoal/40"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+          <input
+            type="text"
+            name="q"
+            defaultValue={q}
+            placeholder="Search by title, SKU, vendor..."
+            className="w-full pl-10 pr-4 py-2.5 bg-white border border-cream-200 rounded-xl text-charcoal placeholder-charcoal/40 focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold text-sm"
+          />
         </div>
-      )}
+        <button
+          type="submit"
+          className="px-4 py-2.5 text-sm font-medium text-charcoal/70 bg-white border border-cream-200 rounded-xl hover:border-gold/40 transition-colors"
+        >
+          Search
+        </button>
+      </form>
 
-      {!fetchError && products.length === 0 && (
-        <div className="rounded-2xl border border-cream-200 bg-white p-12 text-center shadow-soft">
-          <div className="w-16 h-16 mx-auto rounded-full bg-cream-100 flex items-center justify-center mb-4">
-            <svg className="w-8 h-8 text-charcoal/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
+      <div className="bg-white border border-cream-200 rounded-2xl overflow-hidden shadow-soft">
+        {products.length === 0 ? (
+          <div className="py-16 text-center">
+            <div className="w-16 h-16 mx-auto rounded-full bg-cream-100 flex items-center justify-center mb-4">
+              <svg className="w-8 h-8 text-charcoal/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-serif font-medium text-charcoal mb-1">No products found</h3>
+            <p className="text-charcoal/50">
+              {q ? `No products match "${q}"` : "Add your first product to get started."}
+            </p>
           </div>
-          <p className="text-charcoal/70 font-medium mb-2">No active products returned from the API.</p>
-          <p className="text-sm text-charcoal/50">
-            Publish products or enable API access for your catalogue.
-          </p>
-        </div>
-      )}
-
-      {products.length > 0 && (
-        <div className="rounded-2xl border border-cream-200 overflow-hidden bg-white shadow-soft">
+        ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left">
+            <table className="w-full min-w-[800px] text-sm text-left">
               <thead className="bg-cream-50/50 text-charcoal/50 text-xs uppercase tracking-wider">
                 <tr>
                   <th className="py-3 px-4 font-semibold">Product</th>
-                  <th className="py-3 px-4 font-semibold">Price</th>
-                  <th className="py-3 px-4 font-semibold hidden md:table-cell">Collection</th>
-                  <th className="py-3 px-4 font-semibold text-right">Actions</th>
+                  <th className="py-3 px-4 font-semibold">Status</th>
+                  <th className="py-3 px-4 font-semibold">Stock</th>
+                  <th className="py-3 px-4 font-semibold text-right">Price</th>
                 </tr>
               </thead>
               <tbody>
                 {products.map((p) => {
                   const legacyId = productGidToLegacyId(p.id);
-                  const adminHref = domain
-                    ? `https://${domain}/admin/products/${legacyId}`
-                    : null;
-
                   return (
                     <tr
                       key={p.id}
                       className="border-t border-cream-100 hover:bg-cream-50/50 transition-colors"
                     >
                       <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-3 min-w-[220px]">
+                        <Link
+                          href={`/admin/products/${legacyId}`}
+                          className="flex items-center gap-3 min-w-[220px]"
+                        >
                           <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-cream-100 shrink-0">
                             {p.imageUrl ? (
                               <Image
@@ -117,51 +156,61 @@ export default async function AdminProductsPage() {
                             )}
                           </div>
                           <div className="min-w-0">
-                            <p className="font-medium text-charcoal truncate">{p.name}</p>
-                            <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                              {p.featured && (
-                                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-gold/10 text-saffron font-semibold uppercase">
-                                  Featured
-                                </span>
-                              )}
-                              {!p.active && (
-                                <span className="text-[10px] text-charcoal/40">Unavailable</span>
-                              )}
-                            </div>
+                            <p className="font-medium text-charcoal truncate group-hover:text-saffron">
+                              {p.title}
+                            </p>
+                            {p.sku && (
+                              <p className="text-xs text-charcoal/50 truncate">SKU: {p.sku}</p>
+                            )}
                           </div>
-                        </div>
-                      </td>
-                      <td className="py-3.5 px-4 text-charcoal whitespace-nowrap font-medium">
-                        {formatINR(p.priceCents)}
-                      </td>
-                      <td className="py-3.5 px-4 text-charcoal/50 hidden md:table-cell">
-                        {p.category?.name ?? "—"}
-                      </td>
-                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                        <Link
-                          href={`/shop/${p.slug}`}
-                          className="text-saffron hover:text-saffron-700 font-medium mr-4"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Store
                         </Link>
-                        {adminHref ? (
-                          <a
-                            href={adminHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-charcoal/50 hover:text-charcoal font-medium"
-                          >
-                            Edit
-                          </a>
-                        ) : null}
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <StatusBadge status={p.status} />
+                      </td>
+                      <td className="py-3.5 px-4 text-charcoal/70">
+                        {p.totalInventory}
+                      </td>
+                      <td className="py-3.5 px-4 text-right font-medium text-charcoal whitespace-nowrap">
+                        {formatMoney(p.price, p.currencyCode)}
                       </td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
+          </div>
+        )}
+      </div>
+
+      {products.length > 0 && (pageInfo.hasNextPage || pageInfo.hasPreviousPage) && (
+        <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-charcoal/50">
+          <p>Showing {products.length} products</p>
+          <div className="flex items-center gap-2">
+            {pageInfo.hasPreviousPage ? (
+              <Link
+                href={prevUrl}
+                className="px-3 py-1.5 rounded-lg border border-cream-200 bg-white text-charcoal hover:border-gold/40 transition-all"
+              >
+                Previous
+              </Link>
+            ) : (
+              <span className="px-3 py-1.5 rounded-lg border border-cream-200 bg-white text-charcoal/40">
+                Previous
+              </span>
+            )}
+            {pageInfo.hasNextPage ? (
+              <Link
+                href={nextUrl}
+                className="px-3 py-1.5 rounded-lg border border-cream-200 bg-white text-charcoal hover:border-gold/40 transition-all"
+              >
+                Next
+              </Link>
+            ) : (
+              <span className="px-3 py-1.5 rounded-lg border border-cream-200 bg-white text-charcoal/40">
+                Next
+              </span>
+            )}
           </div>
         </div>
       )}
