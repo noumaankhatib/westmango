@@ -808,8 +808,8 @@ export async function deleteOrder(
   orderId: string
 ): Promise<{ success: boolean; error?: string }> {
   const query = `
-    mutation OrderDelete($input: OrderDeleteInput!) {
-      orderDelete(input: $input) {
+    mutation OrderDelete($orderId: ID!) {
+      orderDelete(orderId: $orderId) {
         deletedId
         userErrors { field message }
       }
@@ -822,7 +822,7 @@ export async function deleteOrder(
         deletedId: string | null;
         userErrors: { field: string[]; message: string }[];
       };
-    }>(query, { input: { orderId } });
+    }>(query, { orderId });
 
     if (data.orderDelete?.userErrors?.length) {
       return { success: false, error: data.orderDelete.userErrors[0].message };
