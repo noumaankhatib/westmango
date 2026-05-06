@@ -339,12 +339,6 @@ export async function updateCustomer(
   if (input.phone !== undefined) customerInput.phone = input.phone === "" ? null : input.phone;
   if (input.note !== undefined) customerInput.note = input.note;
   if (input.tags !== undefined) customerInput.tags = input.tags;
-  if (input.emailMarketingOptIn !== undefined) {
-    customerInput.emailMarketingConsent = {
-      marketingState: input.emailMarketingOptIn ? "SUBSCRIBED" : "NOT_SUBSCRIBED",
-      marketingOptInLevel: input.emailMarketingOptIn ? "SINGLE_OPT_IN" : null,
-    };
-  }
 
   try {
     const data = await adminFetch<{
@@ -360,6 +354,38 @@ export async function updateCustomer(
     if (!data.customerUpdate?.customer) {
       return { success: false, error: "Failed to update customer" };
     }
+
+    if (input.emailMarketingOptIn !== undefined) {
+      const consentMutation = `
+        mutation CustomerEmailMarketingConsentUpdate($input: CustomerEmailMarketingConsentUpdateInput!) {
+          customerEmailMarketingConsentUpdate(input: $input) {
+            customer { id }
+            userErrors { field message }
+          }
+        }
+      `;
+      const consentInput = {
+        customerId: id,
+        emailMarketingConsent: {
+          marketingState: input.emailMarketingOptIn ? "SUBSCRIBED" : "UNSUBSCRIBED",
+          marketingOptInLevel: input.emailMarketingOptIn ? "SINGLE_OPT_IN" : null,
+        },
+      };
+      const consentData = await adminFetch<{
+        customerEmailMarketingConsentUpdate: {
+          customer: { id: string } | null;
+          userErrors: { field: string[]; message: string }[];
+        };
+      }>(consentMutation, { input: consentInput });
+
+      if (consentData.customerEmailMarketingConsentUpdate?.userErrors?.length) {
+        return {
+          success: false,
+          error: consentData.customerEmailMarketingConsentUpdate.userErrors[0].message,
+        };
+      }
+    }
+
     return { success: true };
   } catch (error) {
     console.error("Error updating customer:", error);
