@@ -84,8 +84,11 @@ const SETTINGS_ITEMS = [
 
 export default async function AdminLayout({ children }: AdminLayoutProps) {
   const session = await auth();
-  
-  if (!session?.user?.isAdmin) {
+
+  if (!session?.user) {
+    redirect("/auth/signin?callbackUrl=/admin");
+  }
+  if (!session.user.isAdmin) {
     redirect("/auth/unauthorized");
   }
 
