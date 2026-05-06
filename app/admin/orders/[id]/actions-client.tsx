@@ -11,7 +11,9 @@ import {
   closeOrderAction,
   openOrderAction,
   markOrderAsPaidAction,
-  cancelFulfillmentAction
+  cancelFulfillmentAction,
+  updateOrderAction,
+  deleteOrderAction,
 } from "../actions";
 
 const COURIER_OPTIONS = [
@@ -881,7 +883,22 @@ export function OrderActionsMenu({
     }
   }
 
-  if (isCancelled) return null;
+  async function handleDelete() {
+    if (
+      !confirm(
+        "Permanently delete this order? This cannot be undone. The order must be cancelled and fully refunded first."
+      )
+    ) {
+      return;
+    }
+    setIsLoading("delete");
+    try {
+      await deleteOrderAction(orderId);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Failed to delete order");
+      setIsLoading(null);
+    }
+  }
 
   return (
     <div className="relative" ref={menuRef}>
@@ -910,7 +927,7 @@ export function OrderActionsMenu({
             Order Actions
           </div>
           
-          {!isPaid && (
+          {!isPaid && !isCancelled && (
             <button
               onClick={() => handleAction("markPaid")}
               disabled={isLoading === "markPaid"}
@@ -930,7 +947,7 @@ export function OrderActionsMenu({
             </button>
           )}
           
-          {isClosed ? (
+          {!isCancelled && (isClosed ? (
             <button
               onClick={() => handleAction("open")}
               disabled={isLoading === "open"}
@@ -966,10 +983,30 @@ export function OrderActionsMenu({
               )}
               Archive order
             </button>
+          ))}
+
+          {isCancelled && (
+            <button
+              onClick={handleDelete}
+              disabled={isLoading === "delete"}
+              className="w-full px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 transition-colors flex items-center gap-2 disabled:opacity-50"
+            >
+              {isLoading === "delete" ? (
+                <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                </svg>
+              ) : (
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3" />
+                </svg>
+              )}
+              Delete order
+            </button>
           )}
 
           <div className="my-2 border-t border-cream-100" />
-          
+
           <a
             href={`https://${process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN}/admin/orders/${orderNumber}`}
             target="_blank"
@@ -1034,5 +1071,232 @@ export function CancelFulfillmentButton({
       )}
       Cancel
     </button>
+  );
+}
+
+type EditableAddress = {
+  firstName: string | null;
+  lastName: string | null;
+  company: string | null;
+  address1: string | null;
+  address2: string | null;
+  city: string | null;
+  province: string | null;
+  country: string | null;
+  zip: string | null;
+  phone: string | null;
+};
+
+export function EditOrderForm({
+  orderId,
+  email,
+  phone,
+  shippingAddress,
+}: {
+  orderId: string;
+  email: string | null;
+  phone: string | null;
+  shippingAddress: EditableAddress | null;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [emailValue, setEmailValue] = useState(email ?? "");
+  const [phoneValue, setPhoneValue] = useState(phone ?? "");
+  const [addr, setAddr] = useState<EditableAddress>(
+    shippingAddress ?? {
+      firstName: "",
+      lastName: "",
+      company: "",
+      address1: "",
+      address2: "",
+      city: "",
+      province: "",
+      country: "",
+      zip: "",
+      phone: "",
+    }
+  );
+  const router = useRouter();
+
+  function setField<K extends keyof EditableAddress>(key: K, value: string) {
+    setAddr((prev) => ({ ...prev, [key]: value }));
+  }
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const result = await updateOrderAction(orderId, {
+        email: emailValue.trim() || undefined,
+        phone: phoneValue.trim() === "" ? null : phoneValue.trim(),
+        shippingAddress: {
+          firstName: addr.firstName || null,
+          lastName: addr.lastName || null,
+          company: addr.company || null,
+          address1: addr.address1 || null,
+          address2: addr.address2 || null,
+          city: addr.city || null,
+          province: addr.province || null,
+          country: addr.country || null,
+          zip: addr.zip || null,
+          phone: addr.phone || null,
+        },
+      });
+
+      if (result.success) {
+        setIsOpen(false);
+        router.refresh();
+      } else {
+        setError(result.error || "Failed to update order");
+      }
+    } catch {
+      setError("An unexpected error occurred");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setIsOpen(true)}
+        className="px-3 py-1.5 text-xs font-medium text-saffron bg-white border border-saffron/30 rounded-lg hover:bg-saffron/5 transition-colors"
+      >
+        Edit
+      </button>
+
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/40 px-4">
+          <form
+            onSubmit={handleSubmit}
+            className="w-full max-w-lg bg-white rounded-2xl p-6 max-h-[90vh] overflow-y-auto"
+          >
+            <h3 className="text-lg font-semibold text-charcoal mb-4">Edit order</h3>
+
+            {error && (
+              <div className="mb-4 px-3 py-2 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg">
+                {error}
+              </div>
+            )}
+
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                <label className="block">
+                  <span className="text-xs font-medium text-charcoal/70">Email</span>
+                  <input
+                    type="email"
+                    value={emailValue}
+                    onChange={(e) => setEmailValue(e.target.value)}
+                    className="mt-1 w-full px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-xs font-medium text-charcoal/70">Phone</span>
+                  <input
+                    type="tel"
+                    value={phoneValue}
+                    onChange={(e) => setPhoneValue(e.target.value)}
+                    className="mt-1 w-full px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                  />
+                </label>
+              </div>
+
+              <div className="pt-2 text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
+                Shipping address
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <input
+                  placeholder="First name"
+                  value={addr.firstName ?? ""}
+                  onChange={(e) => setField("firstName", e.target.value)}
+                  className="px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                />
+                <input
+                  placeholder="Last name"
+                  value={addr.lastName ?? ""}
+                  onChange={(e) => setField("lastName", e.target.value)}
+                  className="px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                />
+              </div>
+              <input
+                placeholder="Company (optional)"
+                value={addr.company ?? ""}
+                onChange={(e) => setField("company", e.target.value)}
+                className="w-full px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+              />
+              <input
+                placeholder="Address line 1"
+                value={addr.address1 ?? ""}
+                onChange={(e) => setField("address1", e.target.value)}
+                className="w-full px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+              />
+              <input
+                placeholder="Address line 2 (optional)"
+                value={addr.address2 ?? ""}
+                onChange={(e) => setField("address2", e.target.value)}
+                className="w-full px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <input
+                  placeholder="City"
+                  value={addr.city ?? ""}
+                  onChange={(e) => setField("city", e.target.value)}
+                  className="px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                />
+                <input
+                  placeholder="State / Province"
+                  value={addr.province ?? ""}
+                  onChange={(e) => setField("province", e.target.value)}
+                  className="px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <input
+                  placeholder="ZIP / Postal code"
+                  value={addr.zip ?? ""}
+                  onChange={(e) => setField("zip", e.target.value)}
+                  className="px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                />
+                <input
+                  placeholder="Country"
+                  value={addr.country ?? ""}
+                  onChange={(e) => setField("country", e.target.value)}
+                  className="px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                />
+              </div>
+              <input
+                placeholder="Address phone (optional)"
+                value={addr.phone ?? ""}
+                onChange={(e) => setField("phone", e.target.value)}
+                className="w-full px-3 py-2 text-sm border border-cream-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-saffron/30"
+              />
+            </div>
+
+            <div className="mt-6 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                disabled={isLoading}
+                className="px-4 py-2 text-sm font-medium text-charcoal bg-white border border-cream-200 rounded-xl hover:bg-cream-50 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="px-4 py-2 text-sm font-medium text-white bg-saffron rounded-xl hover:bg-saffron/90 disabled:opacity-50"
+              >
+                {isLoading ? "Saving..." : "Save changes"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </>
   );
 }

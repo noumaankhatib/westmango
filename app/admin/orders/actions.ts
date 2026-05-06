@@ -1,22 +1,39 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { 
-  fulfillOrder, 
-  cancelOrder, 
-  updateFulfillmentTracking, 
+import { redirect } from "next/navigation";
+import { auth } from "@/lib/auth";
+import {
+  fulfillOrder,
+  cancelOrder,
+  updateFulfillmentTracking,
   addOrderNote,
   updateOrderTags,
   closeOrder,
   openOrder,
   markOrderAsPaid,
-  cancelFulfillment
+  cancelFulfillment,
+  updateOrder,
+  deleteOrder,
+  type OrderEditInput,
 } from "@/lib/shopify-admin";
+
+async function requireAdmin() {
+  const session = await auth();
+  if (!session?.user?.isAdmin) {
+    throw new Error("Unauthorized");
+  }
+}
+
+function legacyOrderId(orderGid: string): string {
+  return orderGid.split("/").pop() ?? "";
+}
 
 export async function fulfillOrderAction(
   orderId: string,
   formData: FormData
 ): Promise<{ success: boolean; error?: string }> {
+  await requireAdmin();
   const trackingCompany = formData.get("trackingCompany") as string | null;
   const trackingNumber = formData.get("trackingNumber") as string | null;
   const trackingUrl = formData.get("trackingUrl") as string | null;
@@ -31,7 +48,7 @@ export async function fulfillOrderAction(
 
     if (result.success) {
       revalidatePath("/admin/orders");
-      revalidatePath(`/admin/orders/${orderId.split("/").pop()}`);
+      revalidatePath(`/admin/orders/${legacyOrderId(orderId)}`);
       return { success: true };
     }
 
@@ -47,17 +64,17 @@ export async function fulfillOrderAction(
 
 export async function cancelOrderAction(
   orderId: string,
-  reason?: string
+  options?: { reason?: string; refund?: boolean; notifyCustomer?: boolean; restock?: boolean }
 ): Promise<{ success: boolean; error?: string }> {
+  await requireAdmin();
   try {
-    const success = await cancelOrder(orderId, reason);
-
-    if (success) {
+    const result = await cancelOrder(orderId, options ?? {});
+    if (result.success) {
       revalidatePath("/admin/orders");
+      revalidatePath(`/admin/orders/${legacyOrderId(orderId)}`);
       return { success: true };
     }
-
-    return { success: false, error: "Failed to cancel order" };
+    return { success: false, error: result.error || "Failed to cancel order" };
   } catch (error) {
     console.error("Cancel order error:", error);
     return {
@@ -71,6 +88,7 @@ export async function updateTrackingAction(
   fulfillmentId: string,
   formData: FormData
 ): Promise<{ success: boolean; error?: string }> {
+  await requireAdmin();
   const trackingCompany = formData.get("trackingCompany") as string | null;
   const trackingNumber = formData.get("trackingNumber") as string | null;
   const trackingUrl = formData.get("trackingUrl") as string | null;
@@ -104,11 +122,13 @@ export async function addOrderNoteAction(
   orderId: string,
   note: string
 ): Promise<{ success: boolean; error?: string }> {
+  await requireAdmin();
   try {
     const result = await addOrderNote(orderId, note);
 
     if (result.success) {
       revalidatePath("/admin/orders");
+      revalidatePath(`/admin/orders/${legacyOrderId(orderId)}`);
       return { success: true };
     }
 
@@ -126,11 +146,13 @@ export async function updateOrderTagsAction(
   orderId: string,
   tags: string[]
 ): Promise<{ success: boolean; error?: string }> {
+  await requireAdmin();
   try {
     const result = await updateOrderTags(orderId, tags);
 
     if (result.success) {
       revalidatePath("/admin/orders");
+      revalidatePath(`/admin/orders/${legacyOrderId(orderId)}`);
       return { success: true };
     }
 
@@ -147,11 +169,13 @@ export async function updateOrderTagsAction(
 export async function closeOrderAction(
   orderId: string
 ): Promise<{ success: boolean; error?: string }> {
+  await requireAdmin();
   try {
     const result = await closeOrder(orderId);
 
     if (result.success) {
       revalidatePath("/admin/orders");
+      revalidatePath(`/admin/orders/${legacyOrderId(orderId)}`);
       return { success: true };
     }
 
@@ -168,11 +192,13 @@ export async function closeOrderAction(
 export async function openOrderAction(
   orderId: string
 ): Promise<{ success: boolean; error?: string }> {
+  await requireAdmin();
   try {
     const result = await openOrder(orderId);
 
     if (result.success) {
       revalidatePath("/admin/orders");
+      revalidatePath(`/admin/orders/${legacyOrderId(orderId)}`);
       return { success: true };
     }
 
@@ -189,11 +215,13 @@ export async function openOrderAction(
 export async function markOrderAsPaidAction(
   orderId: string
 ): Promise<{ success: boolean; error?: string }> {
+  await requireAdmin();
   try {
     const result = await markOrderAsPaid(orderId);
 
     if (result.success) {
       revalidatePath("/admin/orders");
+      revalidatePath(`/admin/orders/${legacyOrderId(orderId)}`);
       return { success: true };
     }
 
@@ -210,6 +238,7 @@ export async function markOrderAsPaidAction(
 export async function cancelFulfillmentAction(
   fulfillmentId: string
 ): Promise<{ success: boolean; error?: string }> {
+  await requireAdmin();
   try {
     const result = await cancelFulfillment(fulfillmentId);
 
@@ -226,4 +255,36 @@ export async function cancelFulfillmentAction(
       error: error instanceof Error ? error.message : "An error occurred",
     };
   }
+}
+
+export async function updateOrderAction(
+  orderId: string,
+  input: OrderEditInput
+): Promise<{ success: boolean; error?: string }> {
+  await requireAdmin();
+  try {
+    const result = await updateOrder(orderId, input);
+    if (result.success) {
+      revalidatePath("/admin/orders");
+      revalidatePath(`/admin/orders/${legacyOrderId(orderId)}`);
+      return { success: true };
+    }
+    return { success: false, error: result.error || "Failed to update order" };
+  } catch (error) {
+    console.error("Update order error:", error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "An error occurred",
+    };
+  }
+}
+
+export async function deleteOrderAction(orderId: string): Promise<void> {
+  await requireAdmin();
+  const result = await deleteOrder(orderId);
+  if (!result.success) {
+    throw new Error(result.error || "Failed to delete order");
+  }
+  revalidatePath("/admin/orders");
+  redirect("/admin/orders");
 }

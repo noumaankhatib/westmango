@@ -84,9 +84,12 @@ export interface ShopifyOrder {
     phone: string | null;
     numberOfOrders: string;
   } | null;
+  email: string | null;
+  phone: string | null;
   shippingAddress: {
     firstName: string;
     lastName: string;
+    company: string | null;
     address1: string;
     address2: string | null;
     city: string;
@@ -283,9 +286,12 @@ const ORDER_FRAGMENT = `
       phone
       numberOfOrders
     }
+    email
+    phone
     shippingAddress {
       firstName
       lastName
+      company
       address1
       address2
       city
@@ -630,8 +636,8 @@ export async function fulfillOrder(
     }
 
     const fulfillmentCreateQuery = `
-      mutation FulfillmentCreateV2($fulfillment: FulfillmentV2Input!) {
-        fulfillmentCreateV2(fulfillment: $fulfillment) {
+      mutation FulfillmentCreate($fulfillment: FulfillmentInput!) {
+        fulfillmentCreate(fulfillment: $fulfillment) {
           fulfillment {
             id
             status
@@ -663,19 +669,19 @@ export async function fulfillOrder(
     }
 
     const data = await adminFetch<{
-      fulfillmentCreateV2: {
+      fulfillmentCreate: {
         fulfillment: { id: string; status: string } | null;
         userErrors: { field: string[]; message: string }[];
       };
     }>(fulfillmentCreateQuery, { fulfillment: fulfillmentInput });
 
-    if (data.fulfillmentCreateV2?.userErrors?.length) {
-      const error = data.fulfillmentCreateV2.userErrors[0];
+    if (data.fulfillmentCreate?.userErrors?.length) {
+      const error = data.fulfillmentCreate.userErrors[0];
       console.error("Fulfillment errors:", error);
       return { success: false, error: error.message };
     }
 
-    if (!data.fulfillmentCreateV2?.fulfillment) {
+    if (!data.fulfillmentCreate?.fulfillment) {
       return { success: false, error: "Failed to create fulfillment" };
     }
 
@@ -689,40 +695,148 @@ export async function fulfillOrder(
   }
 }
 
-export async function cancelOrder(orderId: string, reason?: string): Promise<boolean> {
+export async function cancelOrder(
+  orderId: string,
+  options: { reason?: string; refund?: boolean; notifyCustomer?: boolean; restock?: boolean } = {}
+): Promise<{ success: boolean; error?: string }> {
   const query = `
-    mutation CancelOrder($input: OrderCancelInput!) {
-      orderCancel(input: $input) {
-        job {
-          id
-        }
-        orderCancelUserErrors {
-          field
-          message
-        }
+    mutation CancelOrder($orderId: ID!, $reason: OrderCancelReason!, $notifyCustomer: Boolean!, $refund: Boolean!, $restock: Boolean!) {
+      orderCancel(orderId: $orderId, reason: $reason, notifyCustomer: $notifyCustomer, refund: $refund, restock: $restock) {
+        job { id }
+        orderCancelUserErrors { field message }
+        userErrors { field message }
       }
     }
   `;
 
   try {
-    const data = await adminFetch<any>(query, {
-      input: {
-        orderId,
-        reason: reason || "OTHER",
-        notifyCustomer: true,
-        refund: true,
-      },
+    const data = await adminFetch<{
+      orderCancel: {
+        job: { id: string } | null;
+        orderCancelUserErrors: { field: string[]; message: string }[];
+        userErrors: { field: string[]; message: string }[];
+      };
+    }>(query, {
+      orderId,
+      reason: options.reason || "OTHER",
+      notifyCustomer: options.notifyCustomer ?? true,
+      refund: options.refund ?? true,
+      restock: options.restock ?? true,
     });
 
-    if (data.orderCancel?.orderCancelUserErrors?.length) {
-      console.error("Cancel errors:", data.orderCancel.orderCancelUserErrors);
-      return false;
+    const errors = [
+      ...(data.orderCancel?.orderCancelUserErrors ?? []),
+      ...(data.orderCancel?.userErrors ?? []),
+    ];
+    if (errors.length) {
+      return { success: false, error: errors[0].message };
     }
-
-    return true;
+    return { success: true };
   } catch (error) {
     console.error("Error cancelling order:", error);
-    return false;
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "Failed to cancel order",
+    };
+  }
+}
+
+export interface OrderEditInput {
+  email?: string;
+  phone?: string | null;
+  note?: string;
+  tags?: string[];
+  shippingAddress?: {
+    firstName?: string | null;
+    lastName?: string | null;
+    company?: string | null;
+    address1?: string | null;
+    address2?: string | null;
+    city?: string | null;
+    province?: string | null;
+    country?: string | null;
+    zip?: string | null;
+    phone?: string | null;
+  };
+}
+
+export async function updateOrder(
+  orderId: string,
+  input: OrderEditInput
+): Promise<{ success: boolean; error?: string }> {
+  const query = `
+    mutation OrderUpdate($input: OrderInput!) {
+      orderUpdate(input: $input) {
+        order { id }
+        userErrors { field message }
+      }
+    }
+  `;
+
+  const orderInput: Record<string, unknown> = { id: orderId };
+  if (input.email !== undefined) orderInput.email = input.email;
+  if (input.phone !== undefined) orderInput.phone = input.phone === "" ? null : input.phone;
+  if (input.note !== undefined) orderInput.note = input.note;
+  if (input.tags !== undefined) orderInput.tags = input.tags;
+  if (input.shippingAddress !== undefined) orderInput.shippingAddress = input.shippingAddress;
+
+  try {
+    const data = await adminFetch<{
+      orderUpdate: {
+        order: { id: string } | null;
+        userErrors: { field: string[]; message: string }[];
+      };
+    }>(query, { input: orderInput });
+
+    if (data.orderUpdate?.userErrors?.length) {
+      return { success: false, error: data.orderUpdate.userErrors[0].message };
+    }
+    if (!data.orderUpdate?.order) {
+      return { success: false, error: "Failed to update order" };
+    }
+    return { success: true };
+  } catch (error) {
+    console.error("Error updating order:", error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "Failed to update order",
+    };
+  }
+}
+
+export async function deleteOrder(
+  orderId: string
+): Promise<{ success: boolean; error?: string }> {
+  const query = `
+    mutation OrderDelete($input: OrderDeleteInput!) {
+      orderDelete(input: $input) {
+        deletedId
+        userErrors { field message }
+      }
+    }
+  `;
+
+  try {
+    const data = await adminFetch<{
+      orderDelete: {
+        deletedId: string | null;
+        userErrors: { field: string[]; message: string }[];
+      };
+    }>(query, { input: { orderId } });
+
+    if (data.orderDelete?.userErrors?.length) {
+      return { success: false, error: data.orderDelete.userErrors[0].message };
+    }
+    if (!data.orderDelete?.deletedId) {
+      return { success: false, error: "Failed to delete order. Cancel and refund the order first." };
+    }
+    return { success: true };
+  } catch (error) {
+    console.error("Error deleting order:", error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "Failed to delete order",
+    };
   }
 }
 
@@ -734,8 +848,8 @@ export async function updateFulfillmentTracking(
   notifyCustomer: boolean = true
 ): Promise<{ success: boolean; error?: string }> {
   const query = `
-    mutation FulfillmentTrackingInfoUpdateV2($fulfillmentId: ID!, $trackingInfoInput: FulfillmentTrackingInput!, $notifyCustomer: Boolean) {
-      fulfillmentTrackingInfoUpdateV2(
+    mutation FulfillmentTrackingInfoUpdate($fulfillmentId: ID!, $trackingInfoInput: FulfillmentTrackingInput!, $notifyCustomer: Boolean) {
+      fulfillmentTrackingInfoUpdate(
         fulfillmentId: $fulfillmentId
         trackingInfoInput: $trackingInfoInput
         notifyCustomer: $notifyCustomer
@@ -764,7 +878,7 @@ export async function updateFulfillmentTracking(
     if (trackingUrl) trackingInfoInput.url = trackingUrl;
 
     const data = await adminFetch<{
-      fulfillmentTrackingInfoUpdateV2: {
+      fulfillmentTrackingInfoUpdate: {
         fulfillment: { id: string } | null;
         userErrors: { field: string[]; message: string }[];
       };
@@ -774,8 +888,8 @@ export async function updateFulfillmentTracking(
       notifyCustomer,
     });
 
-    if (data.fulfillmentTrackingInfoUpdateV2?.userErrors?.length) {
-      const error = data.fulfillmentTrackingInfoUpdateV2.userErrors[0];
+    if (data.fulfillmentTrackingInfoUpdate?.userErrors?.length) {
+      const error = data.fulfillmentTrackingInfoUpdate.userErrors[0];
       console.error("Update tracking errors:", error);
       return { success: false, error: error.message };
     }
@@ -851,14 +965,9 @@ export async function getOrderStats(): Promise<{
 }> {
   const query = `
     query OrderStats {
-      ordersCount: orders(first: 1) {
-        edges { node { id } }
-        pageInfo { hasNextPage }
-      }
-      unfulfilled: orders(first: 250, query: "fulfillment_status:unfulfilled") {
-        edges { node { id } }
-      }
-      recentOrders: orders(first: 250) {
+      totalOrdersCount: ordersCount { count }
+      unfulfilledCount: ordersCount(query: "fulfillment_status:unfulfilled") { count }
+      recentOrders: orders(first: 250, sortKey: CREATED_AT, reverse: true) {
         edges {
           node {
             totalPriceSet {
@@ -871,10 +980,16 @@ export async function getOrderStats(): Promise<{
   `;
 
   try {
-    const data = await adminFetch<any>(query);
+    const data = await adminFetch<{
+      totalOrdersCount: { count: number };
+      unfulfilledCount: { count: number };
+      recentOrders: {
+        edges: { node: { totalPriceSet: { shopMoney: { amount: string; currencyCode: string } } } }[];
+      };
+    }>(query);
 
     const totalRevenue = data.recentOrders.edges.reduce(
-      (sum: number, e: any) => sum + parseFloat(e.node.totalPriceSet.shopMoney.amount),
+      (sum, e) => sum + parseFloat(e.node.totalPriceSet.shopMoney.amount),
       0
     );
 
@@ -882,8 +997,8 @@ export async function getOrderStats(): Promise<{
       data.recentOrders.edges[0]?.node.totalPriceSet.shopMoney.currencyCode || "INR";
 
     return {
-      totalOrders: data.recentOrders.edges.length,
-      unfulfilled: data.unfulfilled.edges.length,
+      totalOrders: data.totalOrdersCount?.count ?? 0,
+      unfulfilled: data.unfulfilledCount?.count ?? 0,
       totalRevenue,
       currency,
     };

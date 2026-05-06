@@ -14,7 +14,8 @@ import {
   EditNoteForm,
   TagsEditor,
   OrderActionsMenu,
-  CancelFulfillmentButton
+  CancelFulfillmentButton,
+  EditOrderForm,
 } from "./actions-client";
 
 function StatusBadge({
@@ -167,6 +168,29 @@ export default async function OrderDetailPage({
           >
             Refund
           </a>
+          {!isCancelled && (
+            <EditOrderForm
+              orderId={order.id}
+              email={order.email ?? null}
+              phone={order.phone ?? null}
+              shippingAddress={
+                order.shippingAddress
+                  ? {
+                      firstName: order.shippingAddress.firstName ?? null,
+                      lastName: order.shippingAddress.lastName ?? null,
+                      company: order.shippingAddress.company ?? null,
+                      address1: order.shippingAddress.address1 ?? null,
+                      address2: order.shippingAddress.address2 ?? null,
+                      city: order.shippingAddress.city ?? null,
+                      province: order.shippingAddress.province ?? null,
+                      country: order.shippingAddress.country ?? null,
+                      zip: order.shippingAddress.zip ?? null,
+                      phone: order.shippingAddress.phone ?? null,
+                    }
+                  : null
+              }
+            />
+          )}
           <OrderActionsMenu
             orderId={order.id}
             orderNumber={orderNumber}
