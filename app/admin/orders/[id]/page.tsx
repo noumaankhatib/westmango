@@ -193,8 +193,6 @@ export default async function OrderDetailPage({
           )}
           <OrderActionsMenu
             orderId={order.id}
-            orderNumber={orderNumber}
-            isFulfilled={isFulfilled}
             isPaid={isPaid}
             isClosed={isClosed}
             isCancelled={isCancelled}

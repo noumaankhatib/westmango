@@ -823,15 +823,11 @@ export function TagsEditor({
 
 export function OrderActionsMenu({
   orderId,
-  orderNumber,
-  isFulfilled,
   isPaid,
   isClosed,
   isCancelled,
 }: {
   orderId: string;
-  orderNumber: number;
-  isFulfilled: boolean;
   isPaid: boolean;
   isClosed: boolean;
   isCancelled: boolean;
@@ -1005,19 +1001,6 @@ export function OrderActionsMenu({
             </button>
           )}
 
-          <div className="my-2 border-t border-cream-100" />
-
-          <a
-            href={`https://${process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN}/admin/orders/${orderNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full px-3 py-2 text-left text-sm text-charcoal hover:bg-cream-50 transition-colors flex items-center gap-2"
-          >
-            <svg className="w-4 h-4 text-charcoal/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-            More Options
-          </a>
         </div>
       )}
     </div>
