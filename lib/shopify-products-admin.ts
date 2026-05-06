@@ -253,32 +253,33 @@ async function getDefaultLocationId(): Promise<string | null> {
 }
 
 async function setVariantPriceAndSku(
+  productId: string,
   variantId: string,
   price?: string,
   sku?: string
 ): Promise<{ success: boolean; error?: string }> {
   if (price === undefined && sku === undefined) return { success: true };
   const mutation = `
-    mutation VariantUpdate($input: ProductVariantInput!) {
-      productVariantUpdate(input: $input) {
-        productVariant { id }
+    mutation VariantsBulkUpdate($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
+      productVariantsBulkUpdate(productId: $productId, variants: $variants) {
+        productVariants { id }
         userErrors { field message }
       }
     }
   `;
-  const input: Record<string, unknown> = { id: variantId };
-  if (price !== undefined) input.price = price;
-  if (sku !== undefined) input.sku = sku;
+  const variant: Record<string, unknown> = { id: variantId };
+  if (price !== undefined) variant.price = price;
+  if (sku !== undefined) variant.inventoryItem = { sku };
 
   try {
     const data = await adminFetch<{
-      productVariantUpdate: {
-        productVariant: { id: string } | null;
+      productVariantsBulkUpdate: {
+        productVariants: { id: string }[] | null;
         userErrors: { field: string[]; message: string }[];
       };
-    }>(mutation, { input });
-    if (data.productVariantUpdate?.userErrors?.length) {
-      return { success: false, error: data.productVariantUpdate.userErrors[0].message };
+    }>(mutation, { productId, variants: [variant] });
+    if (data.productVariantsBulkUpdate?.userErrors?.length) {
+      return { success: false, error: data.productVariantsBulkUpdate.userErrors[0].message };
     }
     return { success: true };
   } catch (error) {
@@ -397,7 +398,7 @@ export async function createProductAdmin(
 
     // Set price + SKU on the default variant
     if (variantId && (input.price !== undefined || input.sku !== undefined)) {
-      const r = await setVariantPriceAndSku(variantId, input.price, input.sku);
+      const r = await setVariantPriceAndSku(product.id, variantId, input.price, input.sku);
       if (!r.success) return { success: false, productId: product.id, error: r.error };
     }
 
@@ -459,7 +460,7 @@ export async function updateProductAdmin(
     }
 
     if (variantId && (input.price !== undefined || input.sku !== undefined)) {
-      const r = await setVariantPriceAndSku(variantId, input.price, input.sku);
+      const r = await setVariantPriceAndSku(id, variantId, input.price, input.sku);
       if (!r.success) return r;
     }
 
