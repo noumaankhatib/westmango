@@ -1,79 +1,7 @@
 import Link from "next/link";
-import { getOrders, formatMoney, formatDate, type OrderListItem, type OrdersPageInfo } from "@/lib/shopify-admin";
+import { getOrders, type OrdersPageInfo } from "@/lib/shopify-admin";
 import { env } from "@/lib/env";
-
-function StatusBadge({ status, type }: { status: string; type: "financial" | "fulfillment" }) {
-  const getColors = () => {
-    const s = status.toLowerCase();
-    
-    if (type === "financial") {
-      if (s === "paid") return "bg-leaf/10 text-leaf-700";
-      if (s === "pending") return "bg-gold/10 text-saffron";
-      if (s === "refunded" || s === "partially_refunded") return "bg-red-50 text-red-600";
-      return "bg-cream-100 text-charcoal/60";
-    }
-    
-    if (s === "fulfilled") return "bg-leaf/10 text-leaf-700";
-    if (s === "unfulfilled") return "bg-gold/10 text-saffron";
-    if (s === "partially_fulfilled") return "bg-blue-50 text-blue-600";
-    return "bg-cream-100 text-charcoal/60";
-  };
-
-  return (
-    <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${getColors()}`}>
-      {status.replace(/_/g, " ")}
-    </span>
-  );
-}
-
-function OrderRow({ order }: { order: OrderListItem }) {
-  return (
-    <tr className="border-b border-cream-100 hover:bg-cream-50/50 transition-colors">
-      <td className="py-3.5 px-4">
-        <input
-          type="checkbox"
-          className="w-4 h-4 rounded border-cream-300 text-gold focus:ring-gold/30 focus:ring-offset-0"
-        />
-      </td>
-      <td className="py-3.5 px-4">
-        <Link 
-          href={`/admin/orders/${order.orderNumber}`}
-          className="text-saffron hover:text-saffron-700 font-medium"
-        >
-          {order.name}
-        </Link>
-        {order.isTest && (
-          <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-gold/10 text-saffron uppercase">
-            Test
-          </span>
-        )}
-      </td>
-      <td className="py-3.5 px-4 text-charcoal/60">
-        {formatDate(order.createdAt)}
-      </td>
-      <td className="py-3.5 px-4">
-        <Link 
-          href={`/admin/customers/${encodeURIComponent(order.customerEmail)}`}
-          className="text-charcoal/70 hover:text-charcoal transition-colors"
-        >
-          {order.customerName}
-        </Link>
-      </td>
-      <td className="py-3.5 px-4 text-charcoal/60">
-        {order.itemCount} {order.itemCount === 1 ? "item" : "items"}
-      </td>
-      <td className="py-3.5 px-4">
-        <StatusBadge status={order.financialStatus} type="financial" />
-      </td>
-      <td className="py-3.5 px-4">
-        <StatusBadge status={order.fulfillmentStatus} type="fulfillment" />
-      </td>
-      <td className="py-3.5 px-4 text-right font-medium text-charcoal">
-        {formatMoney(order.total, order.currency)}
-      </td>
-    </tr>
-  );
-}
+import OrdersTable from "./OrdersTable";
 
 const ORDERS_PER_PAGE = 25;
 
@@ -288,8 +216,8 @@ export default async function OrdersPage({
       </div>
 
       {/* Orders table */}
-      <div className="bg-white border border-cream-200 rounded-2xl overflow-hidden shadow-soft">
-        {orders.length === 0 ? (
+      {orders.length === 0 ? (
+        <div className="bg-white border border-cream-200 rounded-2xl overflow-hidden shadow-soft">
           <div className="py-16 text-center">
             <div className="w-16 h-16 mx-auto rounded-full bg-cream-100 flex items-center justify-center mb-4">
               <svg
@@ -311,49 +239,10 @@ export default async function OrdersPage({
               {q ? `No orders match "${q}"` : "Orders will appear here once customers make purchases."}
             </p>
           </div>
-        ) : (
-          <div className="overflow-x-auto">
-          <table className="w-full min-w-[900px]">
-            <thead>
-              <tr className="border-b border-cream-100 bg-cream-50/50">
-                <th className="py-3 px-4 text-left">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 rounded border-cream-300 text-gold focus:ring-gold/30 focus:ring-offset-0"
-                  />
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
-                  Order
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
-                  Date
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
-                  Customer
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
-                  Items
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
-                  Payment
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
-                  Fulfillment
-                </th>
-                <th className="py-3 px-4 text-right text-xs font-semibold text-charcoal/50 uppercase tracking-wider">
-                  Total
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {orders.map((order) => (
-                <OrderRow key={order.id} order={order} />
-              ))}
-            </tbody>
-          </table>
-          </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <OrdersTable orders={orders} />
+      )}
 
       {/* Pagination */}
       {orders.length > 0 && (

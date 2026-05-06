@@ -285,6 +285,49 @@ export async function deleteOrderAction(orderId: string): Promise<void> {
   if (!result.success) {
     throw new Error(result.error || "Failed to delete order");
   }
+  revalidatePath("/admin");
   revalidatePath("/admin/orders");
   redirect("/admin/orders");
+}
+
+export interface BulkDeleteResult {
+  deleted: number;
+  failed: { orderId: string; name?: string; error: string }[];
+}
+
+export async function bulkDeleteOrdersAction(
+  orders: { id: string; name?: string }[]
+): Promise<BulkDeleteResult> {
+  await requireAdmin();
+
+  const failed: BulkDeleteResult["failed"] = [];
+  let deleted = 0;
+
+  for (const order of orders) {
+    try {
+      const result = await deleteOrder(order.id);
+      if (result.success) {
+        deleted += 1;
+      } else {
+        failed.push({
+          orderId: order.id,
+          name: order.name,
+          error: result.error || "Failed to delete",
+        });
+      }
+    } catch (error) {
+      failed.push({
+        orderId: order.id,
+        name: order.name,
+        error: error instanceof Error ? error.message : "Unexpected error",
+      });
+    }
+  }
+
+  if (deleted > 0) {
+    revalidatePath("/admin");
+    revalidatePath("/admin/orders");
+  }
+
+  return { deleted, failed };
 }
