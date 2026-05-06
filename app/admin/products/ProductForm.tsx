@@ -4,6 +4,7 @@ import { useFormState, useFormStatus } from "react-dom";
 import Link from "next/link";
 import { createProductAction, updateProductAction } from "./actions";
 import type { ProductDetail } from "@/lib/shopify-products-admin";
+import RichTextEditor from "./RichTextEditor";
 
 function SubmitButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
@@ -104,16 +105,11 @@ export function ProductForm({ mode, product }: Props) {
       </div>
 
       <div>
-        <label htmlFor="descriptionHtml" className={labelClass}>
-          Description
-        </label>
-        <textarea
-          id="descriptionHtml"
+        <label className={labelClass}>Description</label>
+        <RichTextEditor
           name="descriptionHtml"
-          rows={5}
           defaultValue={product?.descriptionHtml ?? ""}
-          className={`${inputClass} resize-y`}
-          placeholder="Write product description (HTML allowed)"
+          placeholder="Write your product description..."
         />
       </div>
 
