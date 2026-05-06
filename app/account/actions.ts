@@ -22,6 +22,7 @@ import {
   getCustomerAccountAccessToken,
   clearCustomerAccountCookies,
 } from "@/lib/customer-account-session";
+import { signOut } from "@/lib/auth";
 import {
   fetchCustomerAccountProfile,
   fetchCustomerAccountOrders,
@@ -180,6 +181,13 @@ export async function logoutAction(): Promise<void> {
 
   await clearLegacyAuthCookies();
   await clearCustomerAccountCookies();
+
+  try {
+    await signOut({ redirect: false });
+  } catch (error) {
+    console.error("[logout] NextAuth signOut failed:", error);
+  }
+
   redirect("/");
 }
 
