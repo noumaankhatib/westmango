@@ -52,6 +52,7 @@ export interface ShopifyCart {
   subtotalCents: number;
   totalCents: number;
   totalQuantity: number;
+  buyerIdentity?: { email: string | null } | null;
 }
 
 interface ShopifyAPIError {
@@ -348,6 +349,9 @@ const CART_FRAGMENT = `
     id
     checkoutUrl
     totalQuantity
+    buyerIdentity {
+      email
+    }
     cost {
       subtotalAmount {
         amount
@@ -616,10 +620,10 @@ export async function getCategories(): Promise<ShopifyCategory[]> {
 // Cart Operations
 // ============================================================================
 
-export async function createCart(): Promise<ShopifyCart | null> {
+export async function createCart(buyerEmail?: string | null): Promise<ShopifyCart | null> {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
   const returnUrl = `${appUrl.replace(/\/$/, "")}/orders/success`;
-  
+
   const query = `
     mutation CreateCart($input: CartInput) {
       cartCreate(input: $input) {
@@ -635,16 +639,17 @@ export async function createCart(): Promise<ShopifyCart | null> {
     ${CART_FRAGMENT}
   `;
 
+  const input: Record<string, unknown> = {
+    attributes: [{ key: "_return_url", value: returnUrl }],
+  };
+  if (buyerEmail) {
+    input.buyerIdentity = { email: buyerEmail };
+  }
+
   try {
     const data = await shopifyFetch<any>(
-      query, 
-      { 
-        input: {
-          attributes: [
-            { key: "_return_url", value: returnUrl }
-          ]
-        }
-      }, 
+      query,
+      { input },
       { cache: "no-store" }
     );
 
@@ -656,6 +661,42 @@ export async function createCart(): Promise<ShopifyCart | null> {
     return transformCart(data.cartCreate.cart);
   } catch (error) {
     console.error("Error creating cart:", error);
+    return null;
+  }
+}
+
+export async function updateCartBuyerIdentity(
+  cartId: string,
+  buyerEmail: string | null
+): Promise<ShopifyCart | null> {
+  const query = `
+    mutation CartBuyerIdentityUpdate($cartId: ID!, $buyerIdentity: CartBuyerIdentityInput!) {
+      cartBuyerIdentityUpdate(cartId: $cartId, buyerIdentity: $buyerIdentity) {
+        cart {
+          ...CartFields
+        }
+        userErrors { field message }
+      }
+    }
+    ${CART_FRAGMENT}
+  `;
+
+  try {
+    const data = await shopifyFetch<any>(
+      query,
+      { cartId, buyerIdentity: { email: buyerEmail } },
+      { cache: "no-store" }
+    );
+    if (data.cartBuyerIdentityUpdate?.userErrors?.length) {
+      console.error(
+        "Cart buyer identity errors:",
+        data.cartBuyerIdentityUpdate.userErrors
+      );
+      return null;
+    }
+    return transformCart(data.cartBuyerIdentityUpdate.cart);
+  } catch (error) {
+    console.error("Error updating buyer identity:", error);
     return null;
   }
 }
@@ -831,6 +872,9 @@ function transformCart(shopifyCart: any): ShopifyCart {
     subtotalCents: Math.round(subtotalAmount * 100),
     totalCents: Math.round(totalAmount * 100),
     totalQuantity: shopifyCart.totalQuantity ?? 0,
+    buyerIdentity: shopifyCart.buyerIdentity
+      ? { email: shopifyCart.buyerIdentity.email ?? null }
+      : null,
   };
 }
 

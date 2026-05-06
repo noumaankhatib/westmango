@@ -10,9 +10,11 @@ import {
   addToCart as shopifyAddToCart,
   updateCartLine,
   removeFromCart as shopifyRemoveFromCart,
+  updateCartBuyerIdentity,
   getProductVariantId,
   type ShopifyCart,
 } from "@/lib/shopify";
+import { auth } from "@/lib/auth";
 
 const CART_COOKIE = "shopify_cart_id";
 const CART_COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
@@ -60,16 +62,26 @@ async function clearCartCookie(): Promise<void> {
  */
 export async function getOrCreateCart(): Promise<ShopifyCart | null> {
   const cartId = await getCartIdFromCookie();
+  const session = await auth().catch(() => null);
+  const buyerEmail = session?.user?.email ?? null;
 
   if (cartId) {
     const cart = await fetchCart(cartId);
-    if (cart) return cart;
+    if (cart) {
+      // If the user logged in after the cart was created, attach the email
+      // so checkout links the order to their customer record.
+      if (buyerEmail && cart.buyerIdentity?.email !== buyerEmail) {
+        const updated = await updateCartBuyerIdentity(cart.id, buyerEmail);
+        return updated ?? cart;
+      }
+      return cart;
+    }
     // Cart ID was invalid, clear it
     await clearCartCookie();
   }
 
   // Create new cart
-  const newCart = await createCart();
+  const newCart = await createCart(buyerEmail);
   if (newCart) {
     await setCartIdCookie(newCart.id);
   }
