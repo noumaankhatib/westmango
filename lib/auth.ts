@@ -3,7 +3,15 @@ import Google from "next-auth/providers/google";
 import type { NextAuthConfig, Session, User } from "next-auth";
 import type { JWT } from "next-auth/jwt";
 
-const ADMIN_EMAILS = process.env.ADMIN_EMAILS?.split(",").map((e) => e.trim().toLowerCase()) ?? [];
+const ADMIN_EMAILS = (process.env.ADMIN_EMAILS ?? "")
+  .split(",")
+  .map((e) => e.trim().toLowerCase())
+  .filter(Boolean);
+
+function isAdminEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  return ADMIN_EMAILS.includes(email.trim().toLowerCase());
+}
 
 interface ExtendedJWT extends JWT {
   isAdmin?: boolean;
@@ -41,9 +49,7 @@ export const authConfig: NextAuthConfig = {
       // removing an email from the env immediately revokes admin without
       // waiting for the token to expire.
       const email = user?.email ?? (token.email as string | undefined);
-      (token as ExtendedJWT).isAdmin = email
-        ? ADMIN_EMAILS.includes(email.toLowerCase())
-        : false;
+      (token as ExtendedJWT).isAdmin = isAdminEmail(email);
       return token;
     },
     async session({ session, token }: { session: Session; token: JWT }) {

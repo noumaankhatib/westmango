@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-export default function AuthErrorPage({
+export default async function AuthErrorPage({
   searchParams,
 }: {
-  searchParams: { error?: string };
+  searchParams: Promise<{ error?: string }>;
 }) {
   const errorMessages: Record<string, string> = {
     Configuration: "There is a problem with the server configuration.",
@@ -18,7 +18,8 @@ export default function AuthErrorPage({
     Default: "An unexpected error occurred.",
   };
 
-  const error = searchParams.error || "Default";
+  const params = await searchParams;
+  const error = params.error || "Default";
   const errorMessage = errorMessages[error] || errorMessages.Default;
 
   return (
