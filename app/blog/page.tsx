@@ -29,7 +29,7 @@ const BLOG_POSTS = [
     title: "How to Identify Real Alphonso Mango: 7 Expert Tips",
     excerpt:
       "Learn the telltale signs that distinguish genuine Ratnagiri Alphonso from fake or artificially ripened mangoes. Our farmers share generations of knowledge.",
-    image: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=800&q=85",
+    image: "/img/unsplash/1553279768-865429fa0078.jpg",
     category: "Guide",
     readTime: "5 min read",
     date: "April 15, 2026",
@@ -39,7 +39,7 @@ const BLOG_POSTS = [
     title: "Carbide vs Natural Ripening: Why It Matters for Your Health",
     excerpt:
       "Discover the dangers of calcium carbide ripening and why our 5-7 day straw-cradle method produces healthier, tastier mangoes.",
-    image: "https://images.unsplash.com/photo-1519096845289-95806ee03a1a?auto=format&fit=crop&w=800&q=85",
+    image: "/img/unsplash/1519096845289-95806ee03a1a.jpg",
     category: "Health",
     readTime: "7 min read",
     date: "April 10, 2026",
@@ -49,7 +49,7 @@ const BLOG_POSTS = [
     title: "10 Surprising Health Benefits of Alphonso Mangoes",
     excerpt:
       "From boosting immunity to improving digestion, discover why the 'King of Mangoes' is also a superfood packed with vitamins and antioxidants.",
-    image: "https://images.unsplash.com/photo-1591073113125-e46713c829ed?auto=format&fit=crop&w=800&q=85",
+    image: "/img/unsplash/1591073113125-e46713c829ed.jpg",
     category: "Health",
     readTime: "6 min read",
     date: "April 5, 2026",
@@ -59,7 +59,7 @@ const BLOG_POSTS = [
     title: "Ratnagiri vs Karnataka Alphonso: Why Maharashtra is Superior",
     excerpt:
       "Not all Alphonso is equal. Discover why GI-tagged Ratnagiri Alphonso stands apart from Karnataka varieties in taste, aroma, and quality.",
-    image: "https://images.unsplash.com/photo-1605027990121-cbae9e0642df?auto=format&fit=crop&w=800&q=85",
+    image: "/img/unsplash/1605027990121-cbae9e0642df.jpg",
     category: "Guide",
     readTime: "5 min read",
     date: "March 28, 2026",

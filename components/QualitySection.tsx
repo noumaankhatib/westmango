@@ -80,7 +80,7 @@ export default function QualitySection() {
           >
             <div className="relative h-72 sm:h-[26rem] overflow-hidden">
               <Image
-                src="https://images.unsplash.com/photo-1591073113125-e46713c829ed?auto=format&fit=crop&w=1600&q=88"
+                src="/img/unsplash/1591073113125-e46713c829ed.jpg"
                 alt="Sun-ripened Alphonso mangoes from Yeskay farms"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

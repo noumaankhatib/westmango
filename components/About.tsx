@@ -211,7 +211,7 @@ export default function About() {
                 {/* Basket image strip */}
                 <div className="relative h-28 sm:h-32 overflow-hidden">
                   <Image
-                    src="https://images.unsplash.com/photo-1591073113125-e46713c829ed?auto=format&fit=crop&w=1200&q=88"
+                    src="/img/unsplash/1591073113125-e46713c829ed.jpg"
                     alt="Basket of fresh Alphonso mangoes from Yeskay Mango Farms"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"

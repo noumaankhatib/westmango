@@ -65,7 +65,7 @@ export default function Hero() {
         transition={{ duration: 1.6, ease: easing.out }}
       >
         <Image
-          src="https://images.unsplash.com/photo-1591073113125-e46713c829ed?auto=format&fit=crop&w=2400&q=88"
+          src="/img/unsplash/1591073113125-e46713c829ed.jpg"
           alt="Sunlit mango orchard at golden hour"
           fill
           priority

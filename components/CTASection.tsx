@@ -26,7 +26,7 @@ export default function CTASection() {
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       >
         <Image
-          src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=300&q=80"
+          src="/img/unsplash/1553279768-865429fa0078.jpg"
           alt=""
           fill
           sizes="160px"
@@ -44,7 +44,7 @@ export default function CTASection() {
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
       >
         <Image
-          src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=300&q=80"
+          src="/img/unsplash/1601493700631-2b16ec4b4716.jpg"
           alt=""
           fill
           sizes="128px"
@@ -63,7 +63,7 @@ export default function CTASection() {
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
       >
         <Image
-          src="https://images.unsplash.com/photo-1591073113125-e46713c829ed?auto=format&fit=crop&w=300&q=80"
+          src="/img/unsplash/1591073113125-e46713c829ed.jpg"
           alt=""
           fill
           sizes="176px"
@@ -81,7 +81,7 @@ export default function CTASection() {
         transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
       >
         <Image
-          src="https://images.unsplash.com/photo-1519096845289-95806ee03a1a?auto=format&fit=crop&w=300&q=80"
+          src="/img/unsplash/1519096845289-95806ee03a1a.jpg"
           alt=""
           fill
           sizes="112px"
