@@ -71,7 +71,7 @@ export default function B2BSection() {
               {[
                 { v: "1985", l: "Established" },
                 { v: "4", l: "Continents" },
-                { v: "100T+", l: "Yearly capacity" },
+                { v: "1000T+", l: "Yearly capacity" },
               ].map((s) => (
                 <motion.div
                   key={s.l}
