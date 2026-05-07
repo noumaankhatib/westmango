@@ -63,7 +63,7 @@ export default async function ShopPage({
                 </span>
               </div>
               <p className="text-charcoal/60 text-sm max-w-md">
-                Naturally ripened Alphonso & Kesar from Ratnagiri. Free delivery across India.
+                Naturally ripened Alphonso from Ratnagiri. Free delivery across India.
               </p>
             </div>
             
