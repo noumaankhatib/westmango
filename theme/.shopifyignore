@@ -1,0 +1,5 @@
+# Files that must NOT be uploaded to the Shopify store.
+_build/
+node_modules/
+*.md
+.theme-check.yml

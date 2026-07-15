@@ -1,0 +1,172 @@
+<main class="min-h-screen bg-gradient-to-b from-cream-50 to-white">
+  {%- comment -%} Header {%- endcomment -%}
+  <div class="bg-charcoal text-white py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-serif text-3xl sm:text-4xl">
+            Hello, {{ customer.first_name | default: 'there' }}!
+          </h1>
+          <p class="mt-2 text-white/60">{{ customer.email }}</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="{{ routes.account_logout_url }}"
+            class="px-5 py-2.5 rounded-xl border border-white/20 hover:border-white/40 text-white/80 hover:text-white transition-colors text-sm font-medium">
+            Sign out
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Content {%- endcomment -%}
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    {%- comment -%} Tab-style nav (links to stacked sections) {%- endcomment -%}
+    <div class="flex gap-1 p-1 bg-cream-100/50 rounded-xl mb-8 overflow-x-auto [scrollbar-width:none]">
+      <a href="#orders" class="flex-shrink-0 sm:flex-1 py-3 px-4 rounded-lg text-sm font-medium text-center transition-all whitespace-nowrap bg-white text-charcoal shadow-sm">
+        Orders
+        {%- if customer.orders_count > 0 -%}
+          <span class="ml-2 px-2 py-0.5 rounded-full text-xs bg-gold/10 text-saffron">{{ customer.orders_count }}</span>
+        {%- endif -%}
+      </a>
+      <a href="#details" class="flex-shrink-0 sm:flex-1 py-3 px-4 rounded-lg text-sm font-medium text-center transition-all whitespace-nowrap text-charcoal/60 hover:text-charcoal hover:bg-white/50">
+        Account details
+      </a>
+      <a href="{{ routes.account_addresses_url }}" class="flex-shrink-0 sm:flex-1 py-3 px-4 rounded-lg text-sm font-medium text-center transition-all whitespace-nowrap text-charcoal/60 hover:text-charcoal hover:bg-white/50">
+        Addresses
+        {%- if customer.addresses_count > 0 -%}
+          <span class="ml-2 px-2 py-0.5 rounded-full text-xs bg-charcoal/10 text-charcoal/60">{{ customer.addresses_count }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    {%- comment -%} Orders {%- endcomment -%}
+    <section id="orders" class="scroll-mt-24" data-reveal>
+      <h2 class="font-serif text-2xl text-charcoal mb-6">Order history</h2>
+
+      {%- if customer.orders.size == 0 -%}
+        <div class="text-center py-16 bg-white rounded-2xl border border-cream-100">
+          <div class="w-20 h-20 rounded-full bg-cream-100 flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-charcoal/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-charcoal mb-2">No orders yet</h3>
+          <p class="text-charcoal/60 mb-6">When you place orders, they&rsquo;ll appear here.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn-gold px-6 py-3 rounded-xl text-white font-medium inline-block">
+            Start shopping
+          </a>
+        </div>
+      {%- else -%}
+        <div class="bg-white rounded-2xl border border-cream-100 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-cream-100 text-left text-charcoal/60">
+                  <th class="px-6 py-4 font-medium">Order</th>
+                  <th class="px-6 py-4 font-medium">Date</th>
+                  <th class="px-6 py-4 font-medium">Payment</th>
+                  <th class="px-6 py-4 font-medium">Fulfillment</th>
+                  <th class="px-6 py-4 font-medium text-right">Total</th>
+                  <th class="px-6 py-4 font-medium text-right"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-cream-100">
+                {%- for order in customer.orders -%}
+                  <tr class="hover:bg-cream-50/60 transition-colors">
+                    <td class="px-6 py-4">
+                      <a href="{{ order.customer_url }}" class="font-semibold text-charcoal hover:text-saffron transition-colors">
+                        {{ order.name }}
+                      </a>
+                    </td>
+                    <td class="px-6 py-4 text-charcoal/70 whitespace-nowrap">{{ order.created_at | date: '%b %d, %Y' }}</td>
+                    <td class="px-6 py-4">
+                      <span class="px-3 py-1 rounded-full text-xs font-medium capitalize
+                        {%- if order.financial_status == 'paid' %} bg-leaf/10 text-leaf-700
+                        {%- elsif order.financial_status == 'refunded' or order.financial_status == 'voided' %} bg-charcoal/10 text-charcoal/70
+                        {%- else %} bg-gold/10 text-saffron{% endif -%}">
+                        {{ order.financial_status_label }}
+                      </span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="px-3 py-1 rounded-full text-xs font-medium capitalize
+                        {%- if order.fulfillment_status == 'fulfilled' %} bg-leaf/10 text-leaf-700
+                        {%- else %} bg-gold/10 text-saffron{% endif -%}">
+                        {{ order.fulfillment_status_label }}
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 text-right font-semibold text-charcoal whitespace-nowrap">{{ order.total_price | money }}</td>
+                    <td class="px-6 py-4 text-right">
+                      <a href="{{ order.customer_url }}" class="text-saffron hover:text-saffron-700 font-medium inline-flex items-center gap-1">
+                        View
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </a>
+                    </td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {%- endif -%}
+    </section>
+
+    {%- comment -%} Account details + default address {%- endcomment -%}
+    <section id="details" class="scroll-mt-24 mt-12" data-reveal>
+      <h2 class="font-serif text-2xl text-charcoal mb-6">Account details</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-cream-100 p-6 sm:p-8">
+          <h3 class="font-serif text-lg text-charcoal mb-4">Personal information</h3>
+          <dl class="space-y-3 text-sm">
+            <div class="flex justify-between gap-4">
+              <dt class="text-charcoal/60">Name</dt>
+              <dd class="text-charcoal text-right">{{ customer.name | default: '—' }}</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-charcoal/60">Email</dt>
+              <dd class="text-charcoal text-right break-all">{{ customer.email }}</dd>
+            </div>
+            {%- if customer.phone != blank -%}
+              <div class="flex justify-between gap-4">
+                <dt class="text-charcoal/60">Phone</dt>
+                <dd class="text-charcoal text-right">{{ customer.phone }}</dd>
+              </div>
+            {%- endif -%}
+          </dl>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-cream-100 p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-serif text-lg text-charcoal">Default address</h3>
+            <a href="{{ routes.account_addresses_url }}" class="text-sm font-medium text-saffron hover:text-saffron-700">Manage</a>
+          </div>
+          {%- if customer.default_address -%}
+            {%- assign a = customer.default_address -%}
+            <address class="not-italic text-sm text-charcoal/70 space-y-0.5">
+              {%- if a.name != blank -%}<p class="font-semibold text-charcoal">{{ a.name }}</p>{%- endif -%}
+              {%- if a.company != blank -%}<p>{{ a.company }}</p>{%- endif -%}
+              {%- if a.address1 != blank -%}<p>{{ a.address1 }}</p>{%- endif -%}
+              {%- if a.address2 != blank -%}<p>{{ a.address2 }}</p>{%- endif -%}
+              <p>{{ a.city }}{% if a.province != blank %}, {{ a.province }}{% endif %} {{ a.zip }}</p>
+              <p>{{ a.country }}</p>
+              {%- if a.phone != blank -%}<p class="pt-2">{{ a.phone }}</p>{%- endif -%}
+            </address>
+          {%- else -%}
+            <p class="text-sm text-charcoal/60">No default address set yet.
+              <a href="{{ routes.account_addresses_url }}" class="text-saffron hover:underline">Add one</a> to speed up checkout.
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+{% schema %}
+{
+  "name": "Account",
+  "settings": []
+}
+{% endschema %}

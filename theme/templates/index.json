@@ -1,0 +1,924 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "label": "Established",
+            "value": 1985,
+            "suffix": ""
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "label": "Farms",
+            "value": 12,
+            "suffix": ""
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "label": "Acres",
+            "value": 600,
+            "suffix": "+"
+          }
+        },
+        "s4": {
+          "type": "stat",
+          "settings": {
+            "label": "Mango Trees",
+            "value": 22000,
+            "suffix": "+"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {}
+    },
+    "packaging": {
+      "type": "featured-packaging",
+      "settings": {}
+    },
+    "trust_strip": {
+      "type": "trust-strip",
+      "blocks": {
+        "b1": {
+          "type": "item",
+          "settings": {
+            "icon": "i-medal",
+            "label": "40+ years of mango farming"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "icon": "i-leaf",
+            "label": "Sustainability since 1985"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "icon": "i-tree",
+            "label": "Direct from owned farms"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "icon": "i-shield",
+            "label": "100% no-carbide promise"
+          }
+        },
+        "b5": {
+          "type": "item",
+          "settings": {
+            "icon": "i-truck",
+            "label": "Free delivery all over India"
+          }
+        },
+        "b6": {
+          "type": "item",
+          "settings": {
+            "icon": "i-heart",
+            "label": "100% satisfaction guarantee"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "settings": {}
+    },
+    "about": {
+      "type": "about",
+      "blocks": {
+        "b1": {
+          "type": "pillar",
+          "settings": {
+            "icon": "i-medal",
+            "eyebrow": "Highest",
+            "label": "Standards"
+          }
+        },
+        "b2": {
+          "type": "pillar",
+          "settings": {
+            "icon": "i-team",
+            "eyebrow": "Dedicated",
+            "label": "Team"
+          }
+        },
+        "b3": {
+          "type": "pillar",
+          "settings": {
+            "icon": "i-mango",
+            "eyebrow": "Unmatched",
+            "label": "Sweetness"
+          }
+        },
+        "b4": {
+          "type": "pillar",
+          "settings": {
+            "icon": "i-heart",
+            "eyebrow": "Customer",
+            "label": "Satisfaction"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {}
+    },
+    "journey": {
+      "type": "journey",
+      "blocks": {
+        "b1": {
+          "type": "milestone",
+          "settings": {
+            "year": "1985",
+            "title": "Kamal Kasam Kazi",
+            "body": "Our visionary founder, Late Mr. Kamal Kasam Kazi, started the business from a single family farm in Ratnagiri.",
+            "icon": "i-leaf",
+            "metric": "Ratnagiri · legacy"
+          }
+        },
+        "b2": {
+          "type": "milestone",
+          "settings": {
+            "year": "2000",
+            "title": "Ratnagiri growth",
+            "body": "Expansion of farms to 70 acres in Ratnagiri.",
+            "icon": "i-tree",
+            "metric": "70 acres"
+          }
+        },
+        "b3": {
+          "type": "milestone",
+          "settings": {
+            "year": "2005",
+            "title": "Raigad expansion",
+            "body": "157 acres in Chordhe village with 9,000 mango trees.",
+            "icon": "i-pin",
+            "metric": "Chordhe · 157 ac"
+          }
+        },
+        "b4": {
+          "type": "milestone",
+          "settings": {
+            "year": "2010",
+            "title": "Murud Janjira",
+            "body": "Expansion of Raigad Murud Janjira farms to 300+ acres.",
+            "icon": "i-tree",
+            "metric": "300+ acres"
+          }
+        },
+        "b5": {
+          "type": "milestone",
+          "settings": {
+            "year": "2013",
+            "title": "Ratnagiri portfolio",
+            "body": "Added two more 20-acre farms to our portfolio in Ratnagiri.",
+            "icon": "i-leaf",
+            "metric": "+40 acres"
+          }
+        },
+        "b6": {
+          "type": "milestone",
+          "settings": {
+            "year": "2019",
+            "title": "Westmango Agro Export",
+            "body": "Launched our export arm. Aamrit mangoes start reaching tables abroad.",
+            "icon": "i-globe",
+            "metric": "Export arm"
+          }
+        },
+        "b7": {
+          "type": "milestone",
+          "settings": {
+            "year": "Today",
+            "title": "Aamrit D2C",
+            "body": "Direct to home — 12 farms spread across 600+ acres with 22,000+ mango trees.",
+            "icon": "i-mango",
+            "metric": "22,000+ trees"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "settings": {}
+    },
+    "farm_locations": {
+      "type": "farm-locations",
+      "blocks": {
+        "b1": {
+          "type": "stat",
+          "settings": {
+            "label": "Acres",
+            "value": 600
+          }
+        },
+        "b2": {
+          "type": "stat",
+          "settings": {
+            "label": "Trees",
+            "value": 22000
+          }
+        },
+        "b3": {
+          "type": "stat",
+          "settings": {
+            "label": "Farms",
+            "value": 12
+          }
+        },
+        "b4": {
+          "type": "stat",
+          "settings": {
+            "label": "Districts",
+            "value": 2
+          }
+        },
+        "b5": {
+          "type": "district",
+          "settings": {
+            "key": "ratnagiri",
+            "label": "Ratnagiri",
+            "tagline": "The Original Home of Alphonso",
+            "trees": 9900,
+            "acres": 224,
+            "image_alt": "Alphonso mangoes ripening on trees in hillside rows overlooking the Konkan coast",
+            "feature_1": "GI-Tag Certified",
+            "feature_2": "Sea Breeze Climate"
+          }
+        },
+        "b6": {
+          "type": "district",
+          "settings": {
+            "key": "raigad",
+            "label": "Raigad",
+            "tagline": "Our Largest Estate",
+            "trees": 12100,
+            "acres": 376,
+            "image_alt": "Mango trees on a hillside with ripening fruit, valley and mountain range in the distance",
+            "feature_1": "Sahyadri Foothills",
+            "feature_2": "Estate Cultivation"
+          }
+        },
+        "b7": {
+          "type": "terroir",
+          "settings": {
+            "icon": "☀️",
+            "title": "Coastal Sun",
+            "value": "12+ hrs daily"
+          }
+        },
+        "b8": {
+          "type": "terroir",
+          "settings": {
+            "icon": "🌍",
+            "title": "Red Lateritic Soil",
+            "value": "Iron-rich earth"
+          }
+        },
+        "b9": {
+          "type": "terroir",
+          "settings": {
+            "icon": "🌊",
+            "title": "Arabian Sea Breeze",
+            "value": "Floral notes"
+          }
+        },
+        "b10": {
+          "type": "terroir",
+          "settings": {
+            "icon": "🌳",
+            "title": "Heritage Trees",
+            "value": "100+ years old"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10"
+      ],
+      "settings": {}
+    },
+    "orchard_story": {
+      "type": "orchard-story",
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "number": "01",
+            "title": "Flowering & Cultivation",
+            "season": "October — February",
+            "tag": "Slow farming",
+            "body": "Year-round care across 600+ acres and 12 farms in Ratnagiri & Raigad. Mineral-rich red lateritic soil, drip irrigation, and hand-pruning shape every panicle that becomes a fruit.",
+            "bullet_1": "Organic compost & mulching",
+            "bullet_2": "Drip irrigation, no flooding",
+            "bullet_3": "Hand-pruning by farm team",
+            "image_alt": "Mango trees in bloom with cream-colored flower panicles in a sunlit orchard row"
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "number": "02",
+            "title": "Handpicked at Peak Maturity",
+            "season": "April — Early May",
+            "tag": "By hand only",
+            "body": "Each mango is harvested at the precise moment of maturity — never with machines, never with nets. Experienced farmers use shoulder-baskets and wooden poles, the way it's been done for a century.",
+            "bullet_1": "Shoulder-basket harvesting",
+            "bullet_2": "No machines, no bruising",
+            "bullet_3": "Sorted on the tree",
+            "image_alt": "Hands harvesting a ripe mango from the tree beside a woven basket filled with fruit"
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "number": "03",
+            "title": "Natural Straw Ripening",
+            "season": "5 — 7 days",
+            "tag": "No carbide. Ever.",
+            "body": "Cushioned in straw-lined wooden crates and ripened slowly the traditional Konkani way. Never with calcium carbide, ethylene gas, or any chemical agent — which is why the aroma fills the room.",
+            "bullet_1": "Straw-cradle bedding",
+            "bullet_2": "5–7 day slow ripening",
+            "bullet_3": "Daily hand-inspection",
+            "image_alt": "Ripe mangoes layered in straw inside a rustic wooden crate with mango leaves"
+          }
+        },
+        "b4": {
+          "type": "step",
+          "settings": {
+            "number": "04",
+            "title": "Delivered Farm-Fresh",
+            "season": "Free Delivery",
+            "tag": "All over India",
+            "body": "Picked, packed, and dispatched within 24 hours from the farm. Free delivery across India — Maharashtra in 4-5 days, other states in 8-9 days. The mango that lands on your table is the one we picked off the tree this week.",
+            "bullet_1": "Dispatched within 24 hours",
+            "bullet_2": "MH 4-5 days · Others 8-9 days",
+            "image_alt": "Packed mangoes in straw-lined boxes on an outdoor wooden table with farm gift packaging"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {}
+    },
+    "quality": {
+      "type": "quality-section",
+      "blocks": {
+        "b1": {
+          "type": "do",
+          "settings": {
+            "text": "5–7 day straw-cradle ripening"
+          }
+        },
+        "b2": {
+          "type": "do",
+          "settings": {
+            "text": "Organic compost & mulching"
+          }
+        },
+        "b3": {
+          "type": "do",
+          "settings": {
+            "text": "Drip irrigation, no flooding"
+          }
+        },
+        "b4": {
+          "type": "do",
+          "settings": {
+            "text": "Each mango sorted on weight machine"
+          }
+        },
+        "b5": {
+          "type": "dont",
+          "settings": {
+            "text": "Calcium carbide (banned but common)"
+          }
+        },
+        "b6": {
+          "type": "dont",
+          "settings": {
+            "text": "Ethylene gas chambers"
+          }
+        },
+        "b7": {
+          "type": "dont",
+          "settings": {
+            "text": "Synthetic colour washes"
+          }
+        },
+        "b8": {
+          "type": "dont",
+          "settings": {
+            "text": "Buying from middlemen"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ],
+      "settings": {}
+    },
+    "harvest_calendar": {
+      "type": "harvest-calendar",
+      "blocks": {
+        "b1": {
+          "type": "month",
+          "settings": {
+            "name": "Sep"
+          }
+        },
+        "b2": {
+          "type": "month",
+          "settings": {
+            "name": "Oct"
+          }
+        },
+        "b3": {
+          "type": "month",
+          "settings": {
+            "name": "Nov"
+          }
+        },
+        "b4": {
+          "type": "month",
+          "settings": {
+            "name": "Dec"
+          }
+        },
+        "b5": {
+          "type": "month",
+          "settings": {
+            "name": "Jan"
+          }
+        },
+        "b6": {
+          "type": "month",
+          "settings": {
+            "name": "Feb"
+          }
+        },
+        "b7": {
+          "type": "month",
+          "settings": {
+            "name": "Mar"
+          }
+        },
+        "b8": {
+          "type": "month",
+          "settings": {
+            "name": "Apr"
+          }
+        },
+        "b9": {
+          "type": "month",
+          "settings": {
+            "name": "May"
+          }
+        },
+        "b10": {
+          "type": "month",
+          "settings": {
+            "name": "Jun"
+          }
+        },
+        "b11": {
+          "type": "month",
+          "settings": {
+            "name": "Jul"
+          }
+        },
+        "b12": {
+          "type": "month",
+          "settings": {
+            "name": "Aug"
+          }
+        },
+        "b13": {
+          "type": "phase",
+          "settings": {
+            "label": "Flowering",
+            "caption": "From September — panicles & blossom",
+            "start": 1,
+            "span": 3,
+            "icon": "i-leaf",
+            "background": "linear-gradient(90deg, #a3d4a6 0%, #6FBF73 100%)",
+            "text_class": "text-leaf-800",
+            "ring_class": "",
+            "peak": false
+          }
+        },
+        "b14": {
+          "type": "phase",
+          "settings": {
+            "label": "Fruiting",
+            "caption": "From December — green fruit set",
+            "start": 4,
+            "span": 3,
+            "icon": "i-tree",
+            "background": "linear-gradient(90deg, #3a9c40 0%, #2E7D32 100%)",
+            "text_class": "text-white",
+            "ring_class": "",
+            "peak": false
+          }
+        },
+        "b15": {
+          "type": "phase",
+          "settings": {
+            "label": "Harvest · Handpicked",
+            "caption": "From March — peak Alphonso season",
+            "start": 7,
+            "span": 4,
+            "icon": "i-mango",
+            "background": "linear-gradient(90deg, #FFD773 0%, #F4A300 50%, #E07A00 100%)",
+            "text_class": "text-white",
+            "ring_class": "ring-2 ring-white/60 shadow-glow",
+            "peak": true
+          }
+        },
+        "b16": {
+          "type": "phase",
+          "settings": {
+            "label": "Free Delivery",
+            "caption": "MH 4-5 days · Others 8-9 days",
+            "start": 7,
+            "span": 4,
+            "icon": "i-truck",
+            "background": "linear-gradient(90deg, #E07A00 0%, #B86200 100%)",
+            "text_class": "text-white",
+            "ring_class": "",
+            "peak": false
+          }
+        },
+        "b17": {
+          "type": "phase",
+          "settings": {
+            "label": "Off-season",
+            "caption": "Tree care & pruning",
+            "start": 11,
+            "span": 2,
+            "icon": "i-clipboard",
+            "background": "linear-gradient(90deg, #FCEBC2 0%, #FFF4E5 100%)",
+            "text_class": "text-charcoal/65",
+            "ring_class": "",
+            "peak": false
+          }
+        },
+        "b18": {
+          "type": "highlight",
+          "settings": {
+            "icon": "i-clipboard",
+            "title": "Pre-orders open",
+            "body": "1 March every year",
+            "accent": "Delivery begins from 20 March onwards. Reserve early — most years sell out by April.",
+            "peak": false
+          }
+        },
+        "b19": {
+          "type": "highlight",
+          "settings": {
+            "icon": "i-truck",
+            "title": "Delivery begins",
+            "body": "From 20 March",
+            "accent": "Free across India — Maharashtra 4-5 days · other states 8-9 days.",
+            "peak": false
+          }
+        },
+        "b20": {
+          "type": "highlight",
+          "settings": {
+            "icon": "i-mango",
+            "title": "Peak Alphonso",
+            "body": "Mid-April to mid-May",
+            "accent": "The four golden weeks — best aroma, deepest flavour.",
+            "peak": true
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20"
+      ],
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "b1": {
+          "type": "testimonial",
+          "settings": {
+            "avatar": "P",
+            "quote": "My mother-in-law said these taste exactly like the mangoes from her childhood in Ratnagiri. That's the highest compliment in our family!",
+            "name": "Priya Deshmukh",
+            "location": "Mumbai",
+            "detail": "Ordering since 2022",
+            "verified": true,
+            "date": "April 2024"
+          }
+        },
+        "b2": {
+          "type": "testimonial",
+          "settings": {
+            "avatar": "A",
+            "quote": "Sent a few boxes to our clients as a season gift. Every single person called back to ask where we got them. The packaging was impeccable.",
+            "name": "Arjun Mehta",
+            "location": "Bengaluru",
+            "detail": "Corporate orders",
+            "verified": true,
+            "date": "March 2024"
+          }
+        },
+        "b3": {
+          "type": "testimonial",
+          "settings": {
+            "avatar": "N",
+            "quote": "First time buying online and I was nervous. But when I cut open the first mango and that fragrance filled the room... I understood why people wait all year for this.",
+            "name": "Neha Kulkarni",
+            "location": "Pune",
+            "detail": "First-time buyer",
+            "verified": true,
+            "date": "May 2024"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {}
+    },
+    "brands": {
+      "type": "brands",
+      "blocks": {
+        "b1": {
+          "type": "brand",
+          "settings": {
+            "key": "aamrit",
+            "featured": true,
+            "badge": "D2C",
+            "mark": "aamrit",
+            "name": "Aamrit",
+            "label": "Alphonso",
+            "tag": "Premium · Direct-to-home"
+          }
+        },
+        "b2": {
+          "type": "brand",
+          "settings": {
+            "key": "ratnagiri-gold",
+            "featured": false,
+            "mark": "gold-wordmark",
+            "name": "RATNAGIRI",
+            "label": "Gold",
+            "tag": "Konkan flagship"
+          }
+        },
+        "b3": {
+          "type": "brand",
+          "settings": {
+            "key": "raigad-gold",
+            "featured": false,
+            "mark": "gold-wordmark",
+            "name": "RAIGAD",
+            "label": "Gold",
+            "tag": "Estate-grade"
+          }
+        },
+        "b4": {
+          "type": "brand",
+          "settings": {
+            "key": "mango-basket",
+            "featured": false,
+            "mark": "basket",
+            "name": "Mango",
+            "name_line2": "Basket",
+            "tag": "Wholesale"
+          }
+        },
+        "b5": {
+          "type": "brand",
+          "settings": {
+            "key": "westmango",
+            "featured": false,
+            "mark": "westmango",
+            "name": "westmango",
+            "label": "Agro · Export",
+            "tag": "Agro-export"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {}
+    },
+    "b2b": {
+      "type": "b2b-section",
+      "blocks": {
+        "b1": {
+          "type": "point",
+          "settings": {
+            "text": "Custom pack sizes (3 to 10+ dozen) & private labelling"
+          }
+        },
+        "b2": {
+          "type": "point",
+          "settings": {
+            "text": "Direct-from-farm pricing — no middlemen"
+          }
+        },
+        "b3": {
+          "type": "point",
+          "settings": {
+            "text": "Pan-India & international export logistics (via Westmango)"
+          }
+        },
+        "b4": {
+          "type": "point",
+          "settings": {
+            "text": "Corporate & festive gifting programs"
+          }
+        },
+        "b5": {
+          "type": "stat",
+          "settings": {
+            "value": "1985",
+            "label": "Established"
+          }
+        },
+        "b6": {
+          "type": "stat",
+          "settings": {
+            "value": "4",
+            "label": "Continents"
+          }
+        },
+        "b7": {
+          "type": "stat",
+          "settings": {
+            "value": "1000T+",
+            "label": "Yearly capacity"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Is delivery really free? How long does it take?",
+            "answer": "Yes, delivery is completely free all over India! Maharashtra orders arrive in 4-5 days, and all other states receive their mangoes in 8-9 days. We dispatch within 24 hours of your order and use cold-chain logistics to ensure your mangoes arrive perfectly fresh."
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I know your mangoes are really naturally ripened?",
+            "answer": "Three things: (1) we own every farm — there's no point in our chain where a middleman could swap fruit; (2) you can visit any of our 12 farms in Ratnagiri or Raigad at any time during the season; (3) artificially ripened Alphonso looks uniformly yellow with no aroma — ours ripen unevenly with a strong floral smell, which is the natural sign."
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "When is the season and how do I pre-order?",
+            "answer": "Alphonso is a once-a-year fruit. Pre-orders open on 1 March; deliveries begin from 20 March through early June, with peak fruit between mid-April and mid-May. Reserve early — we sell out most years by April."
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Why is your Alphonso pricier than what I see in local markets?",
+            "answer": "Real Konkan Alphonso is the world's most expensive mango variety to grow. We never use chemicals, never auction-buy from middlemen, and never let an unripe fruit ship. The 5–7 day natural ripening alone costs us 30% more than gas-ripened alternatives. You're paying for actual Alphonso, hand-picked from the GI-tag belt."
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "Yes — through our sister brand Westmango Agro Export. We currently ship to UAE, Singapore, UK, USA, and Australia. For export inquiries, please use the B2B form."
+          }
+        },
+        "b6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I visit your farms?",
+            "answer": "Absolutely — we encourage it. Our Vilye and Chordhe estates welcome visits during the harvest season (April–May). Drop us a WhatsApp at least a week ahead and we'll arrange a guided tour with chai and fresh-cut mango."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "settings": {}
+    },
+    "cta": {
+      "type": "cta-section",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "packaging",
+    "trust_strip",
+    "about",
+    "journey",
+    "farm_locations",
+    "orchard_story",
+    "quality",
+    "harvest_calendar",
+    "testimonials",
+    "brands",
+    "b2b",
+    "faq",
+    "cta"
+  ]
+}

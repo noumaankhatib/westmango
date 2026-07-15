@@ -1,0 +1,9 @@
+{
+  "settings_schema": {
+    "brand": { "name": "Brand" },
+    "announcement": { "name": "Announcement bar" },
+    "layout": { "name": "Layout & motion" },
+    "contact": { "name": "Contact" },
+    "social": { "name": "Social media" }
+  }
+}

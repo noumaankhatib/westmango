@@ -1,0 +1,56 @@
+<section id="trust-strip" class="relative bg-cream-50 border-b border-cream-100">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-7">
+    <ul data-reveal class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-3 xs:gap-y-4 gap-x-2 sm:gap-x-3 lg:gap-x-4 text-charcoal/70 text-[11px] xs:text-xs sm:text-sm font-medium">
+      {% for block in section.blocks %}
+        <li {{ block.shopify_attributes }} data-reveal style="--reveal-delay:{{ forloop.index0 | times: 90 }}ms" class="flex items-center gap-2 xs:gap-2.5">
+          <span class="w-6 h-6 xs:w-7 xs:h-7 rounded-full grad-gold inline-flex items-center justify-center text-white shadow-e1 shrink-0">
+            <svg class="w-3 h-3 xs:w-3.5 xs:h-3.5" aria-hidden="true">
+              <use href="#{{ block.settings.icon }}"></use>
+            </svg>
+          </span>
+          <span class="leading-tight">{{ block.settings.label }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust strip",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon sprite id",
+          "default": "i-medal"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "40+ years of mango farming"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust strip",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "i-medal", "label": "40+ years of mango farming" } },
+        { "type": "item", "settings": { "icon": "i-leaf", "label": "Sustainability since 1985" } },
+        { "type": "item", "settings": { "icon": "i-tree", "label": "Direct from owned farms" } },
+        { "type": "item", "settings": { "icon": "i-shield", "label": "100% no-carbide promise" } },
+        { "type": "item", "settings": { "icon": "i-truck", "label": "Free delivery all over India" } },
+        { "type": "item", "settings": { "icon": "i-heart", "label": "100% satisfaction guarantee" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

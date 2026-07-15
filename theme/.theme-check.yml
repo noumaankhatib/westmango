@@ -1,0 +1,21 @@
+# Theme Check configuration for the Aamrit theme.
+extends: theme-check:recommended
+
+# The brand typography (Playfair Display + Poppins, specific weights/styles/italics)
+# is loaded from Google Fonts to preserve exact visual parity with the original
+# Next.js site. This is an intentional design decision, so the RemoteAsset advisory
+# on the font <link>s is disabled. All JS/CSS/image assets are served from the
+# Shopify CDN via asset_url.
+RemoteAsset:
+  enabled: false
+
+# The Google Fonts <link rel="preload"> is an intentional, hand-tuned font preload
+# (not the theme stylesheet, which already uses stylesheet_tag: preload: true).
+AssetPreload:
+  enabled: false
+
+# The compiled Tailwind build tooling lives in _build/ and must not be uploaded
+# to Shopify or scanned as theme files.
+ignore:
+  - _build/**
+  - node_modules/**

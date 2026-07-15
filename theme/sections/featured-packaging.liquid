@@ -1,0 +1,119 @@
+{%- comment -%}
+  Featured products grid — port of components/Packaging.tsx.
+  Pulls products from a chosen collection, renders grade cards via product-card snippet,
+  then appends the custom B2B card. Grade sort (A1→A2→A3→other) preserved.
+{%- endcomment -%}
+{%- liquid
+  assign coll = collections[section.settings.collection]
+  assign count = coll.products.size
+-%}
+
+<section id="packaging" class="relative grad-warm overflow-hidden">
+  <svg aria-hidden="true" class="hidden md:block absolute top-20 right-10 w-40 h-40 text-leaf opacity-10"><use href="#i-leaf"/></svg>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+    <div data-reveal class="max-w-3xl mx-auto text-center">
+      <a href="{{ section.settings.eyebrow_link | default: routes.all_products_collection_url }}" class="gold-rule mx-auto inline-flex max-w-full justify-center rounded-sm transition-[opacity,filter] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2">
+        {{ section.settings.eyebrow_prefix | default: 'Alphonso Mangoes' }} · {{ count }} {{ section.settings.eyebrow_suffix | default: 'Grades' }}
+      </a>
+      <h2 class="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-[1.05]">
+        {{ section.settings.heading_lead | default: 'Pick your size.' }} <span class="grad-text-static">{{ section.settings.heading_accent | default: "We'll pack the season." }}</span>
+      </h2>
+      <p class="mt-5 text-charcoal/75 text-lg leading-relaxed">{{ section.settings.subheading | default: 'Cushioned in straw-lined wooden crates — the way Ratnagiri has done it for a hundred years.' }}</p>
+      <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="mt-7 btn-gold inline-flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full cursor-pointer">
+        {{ section.settings.cta_text | default: 'View All Products' }}
+        <svg class="w-4 h-4" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {%- comment -%} Grade sort: bucket A1, A2, A3, then the rest, mirroring sortByGrade(). {%- endcomment -%}
+      {%- for sortkey in (1..4) -%}
+        {%- for product in coll.products -%}
+          {%- liquid
+            assign bucket = 4
+            if product.title contains 'A1'
+              assign bucket = 1
+            elsif product.title contains 'A2'
+              assign bucket = 2
+            elsif product.title contains 'A3'
+              assign bucket = 3
+            endif
+          -%}
+          {%- if bucket == sortkey -%}
+            {% render 'product-card', product: product %}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+
+      {%- comment -%} ─── Custom B2B card ─── {%- endcomment -%}
+      <article data-reveal class="relative rounded-3xl overflow-hidden ring-2 ring-leaf/40 shadow-e2 hover:shadow-e3 transition-shadow flex flex-col bg-white">
+        <div class="relative h-44 overflow-hidden" style="background:linear-gradient(135deg, #3a9c40 0%, #2E7D32 50%, #1F4F22 100%)">
+          <svg aria-hidden="true" class="absolute -top-8 -right-8 w-44 h-44 text-white/15 rotate-12 pointer-events-none"><use href="#i-leaf"/></svg>
+          <svg aria-hidden="true" class="absolute -bottom-6 -left-4 w-32 h-32 text-white/10 -rotate-12 pointer-events-none"><use href="#i-leaf"/></svg>
+          <span class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"></span>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+            <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/15 backdrop-blur ring-2 ring-white/40">
+              <svg class="w-7 h-7" aria-hidden="true"><use href="#i-globe"/></svg>
+            </span>
+            <p class="mt-2 text-gold-200 text-[10px] font-bold uppercase tracking-[0.32em]">{{ section.settings.b2b_eyebrow | default: 'B2B · Custom' }}</p>
+          </div>
+          <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-leaf-700 text-[10px] font-bold uppercase tracking-wider shadow-e1">
+            <svg class="w-3 h-3" aria-hidden="true"><use href="#i-medal"/></svg>
+            {{ section.settings.b2b_chip | default: 'Westmango' }}
+          </span>
+          <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-charcoal/80 backdrop-blur text-white text-[11px] font-bold tracking-[0.18em] uppercase">{{ section.settings.b2b_volume | default: '50+ crates' }}</span>
+        </div>
+
+        <div class="p-5 sm:p-6 flex-1 flex flex-col">
+          <h3 class="font-serif text-2xl text-charcoal leading-tight">{{ section.settings.b2b_title | default: 'Need more?' }}</h3>
+          <p class="text-charcoal/70 text-xs mt-2 leading-relaxed">{{ section.settings.b2b_body | default: 'Container loads, private labelling & export shipments via Westmango Agro Export.' }}</p>
+          <ul class="mt-4 space-y-2">
+            {%- assign bullets = section.settings.b2b_bullets | default: 'Custom packing,Private / white-label,International shipping' | split: ',' -%}
+            {%- for b in bullets -%}
+              <li class="flex items-center gap-2 text-charcoal/80 text-xs font-medium">
+                <span class="w-4 h-4 rounded-full bg-leaf/15 text-leaf-700 inline-flex items-center justify-center shrink-0">
+                  <svg class="w-2.5 h-2.5" aria-hidden="true"><use href="#i-check"/></svg>
+                </span>
+                {{ b | strip }}
+              </li>
+            {%- endfor -%}
+          </ul>
+          <div class="mt-auto pt-5">
+            <a href="{{ section.settings.b2b_link | default: '#b2b' }}" class="w-full inline-flex justify-center items-center gap-2 bg-leaf hover:bg-leaf-600 text-white text-sm font-semibold px-5 py-3 rounded-full cursor-pointer transition-colors shadow-e1">
+              {{ section.settings.b2b_cta | default: 'Bulk Inquiry' }}
+              <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured packaging",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Products collection" },
+    { "type": "text", "id": "eyebrow_prefix", "label": "Eyebrow prefix", "default": "Alphonso Mangoes" },
+    { "type": "text", "id": "eyebrow_suffix", "label": "Eyebrow suffix", "default": "Grades" },
+    { "type": "url", "id": "eyebrow_link", "label": "Eyebrow link" },
+    { "type": "text", "id": "heading_lead", "label": "Heading lead", "default": "Pick your size." },
+    { "type": "text", "id": "heading_accent", "label": "Heading accent", "default": "We'll pack the season." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Cushioned in straw-lined wooden crates — the way Ratnagiri has done it for a hundred years." },
+    { "type": "text", "id": "cta_text", "label": "CTA text", "default": "View All Products" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" },
+    { "type": "header", "content": "B2B card" },
+    { "type": "text", "id": "b2b_eyebrow", "label": "B2B eyebrow", "default": "B2B · Custom" },
+    { "type": "text", "id": "b2b_chip", "label": "B2B chip", "default": "Westmango" },
+    { "type": "text", "id": "b2b_volume", "label": "B2B volume tag", "default": "50+ crates" },
+    { "type": "text", "id": "b2b_title", "label": "B2B title", "default": "Need more?" },
+    { "type": "textarea", "id": "b2b_body", "label": "B2B body", "default": "Container loads, private labelling & export shipments via Westmango Agro Export." },
+    { "type": "text", "id": "b2b_bullets", "label": "B2B bullets (comma-separated)", "default": "Custom packing,Private / white-label,International shipping" },
+    { "type": "text", "id": "b2b_cta", "label": "B2B CTA text", "default": "Bulk Inquiry" },
+    { "type": "url", "id": "b2b_link", "label": "B2B CTA link" }
+  ],
+  "presets": [{ "name": "Featured packaging" }]
+}
+{% endschema %}

@@ -1,0 +1,232 @@
+<main class="min-h-screen bg-gradient-to-b from-cream-50 to-white pb-16">
+  {%- comment -%} Breadcrumb / header {%- endcomment -%}
+  <div class="bg-charcoal text-white py-10 sm:py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a href="{{ routes.account_url }}" class="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm transition-colors mb-4">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back to orders
+      </a>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-white/60 text-sm">Order</p>
+          <h1 class="font-serif text-3xl sm:text-4xl">{{ order.name }}</h1>
+          <p class="text-white/60 text-sm mt-1">Placed on {{ order.created_at | date: '%B %d, %Y' }}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-medium capitalize
+            {%- if order.financial_status == 'paid' %} bg-leaf/10 text-leaf-700
+            {%- elsif order.financial_status == 'refunded' or order.financial_status == 'voided' %} bg-charcoal/10 text-charcoal/70
+            {%- else %} bg-gold/10 text-saffron{% endif -%}">
+            {{ order.financial_status_label }}
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-medium capitalize
+            {%- if order.fulfillment_status == 'fulfilled' %} bg-leaf/10 text-leaf-700
+            {%- else %} bg-charcoal/10 text-charcoal/70{% endif -%}">
+            {{ order.fulfillment_status_label }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    {%- comment -%} Cancelled banner {%- endcomment -%}
+    {%- if order.cancelled -%}
+      <div class="mb-6 p-4 rounded-xl bg-charcoal/5 border border-charcoal/10">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-charcoal/10 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-charcoal/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-medium text-charcoal">Order cancelled</p>
+            <p class="text-sm text-charcoal/60 mt-0.5">{{ order.cancel_reason_label }} &middot; {{ order.cancelled_at | date: '%B %d, %Y' }}</p>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      {%- comment -%} Main column {%- endcomment -%}
+      <div class="lg:col-span-2 space-y-6">
+        {%- comment -%} Line items {%- endcomment -%}
+        <section class="bg-white rounded-2xl border border-cream-100 overflow-hidden">
+          <header class="px-6 py-4 border-b border-cream-100">
+            <h2 class="font-serif text-lg text-charcoal">Items ({{ order.line_items.size }})</h2>
+          </header>
+          <ul class="divide-y divide-cream-100">
+            {%- for line_item in order.line_items -%}
+              <li class="px-6 py-4 flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-cream-100 overflow-hidden flex-shrink-0">
+                  {%- if line_item.image -%}
+                    {{ line_item.image | image_url: width: 160 | image_tag: alt: line_item.title, class: 'w-full h-full object-cover', loading: 'lazy', widths: '80, 160' }}
+                  {%- else -%}
+                    <div class="w-full h-full flex items-center justify-center text-charcoal/30">
+                      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                  {%- endif -%}
+                </div>
+                <div class="flex-1 min-w-0">
+                  {%- if line_item.url != blank -%}
+                    <a href="{{ line_item.url }}" class="font-medium text-charcoal hover:text-saffron transition-colors line-clamp-2">{{ line_item.title }}</a>
+                  {%- else -%}
+                    <p class="font-medium text-charcoal line-clamp-2">{{ line_item.title }}</p>
+                  {%- endif -%}
+                  {%- if line_item.variant.title != blank and line_item.variant.title != 'Default Title' -%}
+                    <p class="text-xs text-charcoal/50">{{ line_item.variant.title }}</p>
+                  {%- endif -%}
+                  <p class="text-sm text-charcoal/60">
+                    Qty {{ line_item.quantity }}
+                    <span class="mx-2">&middot;</span>
+                    {{ line_item.price | money }} each
+                  </p>
+                </div>
+                <div class="text-right font-semibold text-charcoal whitespace-nowrap">
+                  {{ line_item.quantity | times: line_item.price | money }}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </section>
+
+        {%- comment -%} Fulfillments / tracking {%- endcomment -%}
+        {%- assign has_tracking = false -%}
+        {%- for fulfillment in order.fulfillments -%}
+          {%- if fulfillment.tracking_number != blank or fulfillment.tracking_company != blank -%}{%- assign has_tracking = true -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if has_tracking -%}
+          <section class="bg-white rounded-2xl border border-cream-100">
+            <header class="px-6 py-4 border-b border-cream-100">
+              <h2 class="font-serif text-lg text-charcoal">Shipment tracking</h2>
+            </header>
+            <div class="p-6 space-y-4">
+              {%- for fulfillment in order.fulfillments -%}
+                <div class="p-4 rounded-xl bg-gradient-to-br from-cream-50 to-white border border-cream-100">
+                  <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-saffron/10 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-5 h-5 text-saffron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                      </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-leaf/10 text-leaf-700 mb-1">Shipped</span>
+                      {%- if fulfillment.tracking_company != blank -%}
+                        <p class="text-sm font-medium text-charcoal">{{ fulfillment.tracking_company }}</p>
+                      {%- endif -%}
+                      {%- if fulfillment.tracking_number != blank -%}
+                        <p class="text-sm text-charcoal/70 font-mono mt-0.5">AWB: {{ fulfillment.tracking_number }}</p>
+                      {%- endif -%}
+                      <p class="text-xs text-charcoal/50 mt-1">{{ fulfillment.created_at | date: '%B %d, %Y' }}</p>
+                    </div>
+                    {%- if fulfillment.tracking_url != blank -%}
+                      <a href="{{ fulfillment.tracking_url }}" target="_blank" rel="noopener noreferrer"
+                        class="flex-shrink-0 px-4 py-2 bg-saffron text-white text-sm font-medium rounded-xl hover:bg-saffron-600 transition-colors inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        Track
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          </section>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Sidebar {%- endcomment -%}
+      <aside class="space-y-6">
+        {%- comment -%} Summary {%- endcomment -%}
+        <section class="bg-white rounded-2xl border border-cream-100 p-6">
+          <h2 class="font-serif text-lg text-charcoal mb-4">Summary</h2>
+          <dl class="space-y-2 text-sm">
+            <div class="flex justify-between">
+              <dt class="text-charcoal/60">Subtotal</dt>
+              <dd class="text-charcoal">{{ order.line_items_subtotal_price | money }}</dd>
+            </div>
+            {%- for discount_application in order.discount_applications -%}
+              <div class="flex justify-between text-leaf-700">
+                <dt>Discount{% if discount_application.title != blank %} ({{ discount_application.title }}){% endif %}</dt>
+                <dd>&minus;{{ discount_application.total_allocated_amount | money }}</dd>
+              </div>
+            {%- endfor -%}
+            <div class="flex justify-between">
+              <dt class="text-charcoal/60">Shipping</dt>
+              <dd class="text-charcoal">
+                {%- if order.shipping_price == 0 -%}Free{%- else -%}{{ order.shipping_price | money }}{%- endif -%}
+              </dd>
+            </div>
+            {%- if order.tax_price > 0 -%}
+              <div class="flex justify-between">
+                <dt class="text-charcoal/60">Tax</dt>
+                <dd class="text-charcoal">{{ order.tax_price | money }}</dd>
+              </div>
+            {%- endif -%}
+            <div class="flex justify-between pt-3 border-t border-cream-100 font-semibold">
+              <dt class="text-charcoal">Total</dt>
+              <dd class="text-charcoal">{{ order.total_price | money }}</dd>
+            </div>
+          </dl>
+
+          {%- if order.order_status_url != blank -%}
+            <a href="{{ order.order_status_url }}" target="_blank" rel="noopener noreferrer"
+              class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-cream-200 hover:border-charcoal/40 text-charcoal text-sm font-medium transition-colors">
+              View order status page
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3h7v7m0-7L10 14m-4-4h4m-4 0v4M4 4h6m-6 0v6" />
+              </svg>
+            </a>
+          {%- endif -%}
+        </section>
+
+        {%- comment -%} Shipping address {%- endcomment -%}
+        {%- if order.shipping_address -%}
+          {%- assign s = order.shipping_address -%}
+          <section class="bg-white rounded-2xl border border-cream-100 p-6">
+            <h2 class="font-serif text-lg text-charcoal mb-4">Shipping address</h2>
+            <address class="not-italic text-sm text-charcoal/80 space-y-0.5">
+              {%- if s.name != blank -%}<p class="font-medium text-charcoal">{{ s.name }}</p>{%- endif -%}
+              {%- if s.company != blank -%}<p>{{ s.company }}</p>{%- endif -%}
+              {%- if s.address1 != blank -%}<p>{{ s.address1 }}</p>{%- endif -%}
+              {%- if s.address2 != blank -%}<p>{{ s.address2 }}</p>{%- endif -%}
+              <p>{{ s.city }}{% if s.province != blank %}, {{ s.province }}{% endif %} {{ s.zip }}</p>
+              <p>{{ s.country }}</p>
+              {%- if s.phone != blank -%}<p class="pt-2 text-charcoal/60">{{ s.phone }}</p>{%- endif -%}
+            </address>
+          </section>
+        {%- endif -%}
+
+        {%- comment -%} Billing address {%- endcomment -%}
+        {%- if order.billing_address -%}
+          {%- assign b = order.billing_address -%}
+          <section class="bg-white rounded-2xl border border-cream-100 p-6">
+            <h2 class="font-serif text-lg text-charcoal mb-4">Billing address</h2>
+            <address class="not-italic text-sm text-charcoal/80 space-y-0.5">
+              {%- if b.name != blank -%}<p class="font-medium text-charcoal">{{ b.name }}</p>{%- endif -%}
+              {%- if b.company != blank -%}<p>{{ b.company }}</p>{%- endif -%}
+              {%- if b.address1 != blank -%}<p>{{ b.address1 }}</p>{%- endif -%}
+              {%- if b.address2 != blank -%}<p>{{ b.address2 }}</p>{%- endif -%}
+              <p>{{ b.city }}{% if b.province != blank %}, {{ b.province }}{% endif %} {{ b.zip }}</p>
+              <p>{{ b.country }}</p>
+              {%- if b.phone != blank -%}<p class="pt-2 text-charcoal/60">{{ b.phone }}</p>{%- endif -%}
+            </address>
+          </section>
+        {%- endif -%}
+      </aside>
+    </div>
+  </div>
+</main>
+
+{% schema %}
+{
+  "name": "Order",
+  "settings": []
+}
+{% endschema %}
