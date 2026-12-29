@@ -57,7 +57,7 @@ export default function FarmLocations() {
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-leaf/5 blur-[80px]" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         {/* Compact Header */}
         <motion.div
           initial="hidden"
@@ -69,7 +69,7 @@ export default function FarmLocations() {
           <span className="inline-block px-4 py-1.5 rounded-full bg-gold-100/80 text-gold-700 text-xs font-semibold tracking-wider uppercase mb-4">
             Our Farms
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal">
+          <h2 className="text-balance font-serif text-[1.85rem] leading-tight text-charcoal sm:text-4xl lg:text-5xl">
             <span className="grad-text">22,000+</span> trees across{" "}
             <span className="grad-text">2</span> districts
           </h2>

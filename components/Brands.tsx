@@ -14,20 +14,20 @@ export default function Brands() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#b84b28] sm:text-sm">Our brands</p>
-          <h2 className="mt-4 font-serif text-3xl text-[#173c32] sm:text-5xl">One Konkan heritage, many ways to enjoy it.</h2>
+          <h2 className="mt-3 text-balance font-serif text-[1.85rem] leading-tight text-[#173c32] sm:mt-4 sm:text-5xl">One Konkan heritage, many ways to enjoy it.</h2>
           <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">Each brand serves a distinct part of our work, from business supply and wholesale to retail and exports.</p>
         </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {BRANDS.map((brand) => (
             <article key={brand.name} className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-[0_12px_36px_rgba(20,50,40,0.08)]">
-              <div className={`flex h-52 items-center justify-center p-6 ${brand.tone}`}>
+              <div className={`flex h-44 items-center justify-center p-5 sm:h-52 sm:p-6 ${brand.tone}`}>
                 {brand.image ? (
                   <Image src={brand.image} alt={brand.alt!} width={480} height={300} className="max-h-full max-w-full object-contain" />
                 ) : (
                   <div className={`relative text-center ${brand.ink}`}>
                     <span className={`absolute -top-8 left-1/2 -translate-x-1/2 text-3xl ${brand.mark}`} aria-hidden="true">{brand.icon}</span>
                     <p className="font-serif text-2xl font-bold tracking-[0.08em] sm:text-3xl sm:tracking-[0.12em]">{brand.wordmark![0]}</p>
-                    <p className={`mt-1 font-serif text-lg font-semibold tracking-[0.28em] sm:text-xl sm:tracking-[0.42em] ${brand.gold}`}>{brand.wordmark![1]}</p>
+                    <p className={`mt-1 font-serif text-lg font-semibold tracking-[0.22em] sm:text-xl sm:tracking-[0.42em] ${brand.gold}`}>{brand.wordmark![1]}</p>
                   </div>
                 )}
               </div>

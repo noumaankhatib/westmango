@@ -13,22 +13,22 @@ export default function Contact() {
 
   return (
     <section id="contact" className="scroll-mt-28 bg-[#faf7f0] py-16 sm:py-28">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-10">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:gap-12 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-10">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#b84b28] sm:text-sm">Contact us</p>
-          <h2 className="mt-4 font-serif text-3xl leading-tight text-[#173c32] sm:text-5xl">Write to Westmango Agro Exports.</h2>
+          <h2 className="mt-3 text-balance font-serif text-[1.85rem] leading-tight text-[#173c32] sm:mt-4 sm:text-5xl">Write to Westmango Agro Exports.</h2>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
             For wholesale, retail, and export enquiries, send a note and our team will get back to you.
           </p>
-          <address className="mt-8 not-italic">
-            <p className="font-serif text-2xl text-[#173c32]">Westmango Agro Exports LLP</p>
-            <p className="mt-3 max-w-md text-base leading-relaxed text-slate-600">
+          <address className="mt-6 not-italic rounded-2xl border border-[#e4ddd0] bg-white p-5 sm:mt-8">
+            <p className="font-serif text-xl text-[#173c32] sm:text-2xl">Westmango Agro Exports LLP</p>
+            <p className="mt-2 max-w-md text-base leading-relaxed text-slate-600">
               Unit no. 1228, Dhopeshwar, Girmadevikond, Rajapur, Ratnagiri - 416702
             </p>
           </address>
         </div>
 
-        <form onSubmit={onSubmit} className="rounded-[2rem] border border-slate-100 bg-white p-6 shadow-[0_12px_36px_rgba(20,50,40,0.08)] sm:p-8">
+        <form onSubmit={onSubmit} className="rounded-[1.5rem] border border-slate-100 bg-white p-5 shadow-[0_12px_36px_rgba(20,50,40,0.08)] sm:rounded-[2rem] sm:p-8">
           {submitted ? (
             <div className="flex min-h-[320px] flex-col justify-center">
               <p className="font-serif text-3xl text-[#173c32]">Thank you.</p>
@@ -55,7 +55,7 @@ export default function Contact() {
                 Message
                 <textarea required name="message" rows={5} className="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-base font-normal outline-none ring-[#c74e26] focus:ring-2" />
               </label>
-              <button type="submit" className="mt-2 rounded-full bg-[#c74e26] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#a83c1b]">
+              <button type="submit" className="mt-2 min-h-12 rounded-full bg-[#c74e26] px-6 py-3.5 text-base font-semibold text-white hover:bg-[#a83c1b]">
                 Send message
               </button>
             </div>

@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="grad-charcoal text-white/80 relative overflow-hidden">
       <span className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-16">
+      <div className="mx-auto max-w-7xl px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid md:grid-cols-12 gap-10">
           <div className="md:col-span-5">
             <a href="#top" className="inline-flex">
@@ -18,7 +18,7 @@ export default function Footer() {
 
           <div className="md:col-span-3">
             <p className="text-white text-[11px] font-semibold uppercase tracking-[0.22em]">Explore</p>
-            <ul className="mt-4 space-y-2.5 text-white/70">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-white/80 sm:block sm:space-y-2.5">
               {[
                 ["#top", "Home"],
                 ["#about", "About us"],
@@ -27,7 +27,7 @@ export default function Footer() {
                 ["#contact", "Contact us"],
               ].map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="hover:text-gold transition-colors">{label}</a>
+                  <a href={href} className="inline-flex py-1 transition-colors hover:text-gold">{label}</a>
                 </li>
               ))}
             </ul>
