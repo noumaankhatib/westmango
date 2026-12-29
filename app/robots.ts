@@ -4,13 +4,10 @@ import { env } from "@/lib/env";
 export default function robots(): MetadataRoute.Robots {
   const base = env.appUrl.replace(/\/$/, "");
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/api/", "/cart", "/checkout"],
-      },
-    ],
+    rules: {
+      userAgent: "*",
+      allow: "/",
+    },
     sitemap: `${base}/sitemap.xml`,
   };
 }
