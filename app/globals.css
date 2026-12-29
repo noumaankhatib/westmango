@@ -20,6 +20,7 @@
 html {
   /* Use overflow-x: clip on html — doesn't create a scroll container, so Lenis still works */
   overflow-x: clip;
+  scroll-padding-top: 6.5rem;
 }
 
 body {

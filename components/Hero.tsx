@@ -1,244 +1,32 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
-import { easing, heroExtra, heroWord, staggerContainer } from "@/lib/animations";
-import CountUp from "./CountUp";
 
 export default function Hero() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const bgRef = useRef<HTMLDivElement | null>(null);
-
-  // Subtle GSAP parallax on the background image. Loaded only on desktop, only when motion is allowed.
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const desktop = window.matchMedia("(min-width: 769px)").matches;
-    if (reduced || !desktop) return;
-
-    let cleanup = () => {};
-    let cancelled = false;
-
-    (async () => {
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
-      if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
-
-      const ctx = gsap.context(() => {
-        if (!bgRef.current || !sectionRef.current) return;
-        gsap.to(bgRef.current, {
-          yPercent: 14,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }, sectionRef);
-
-      cleanup = () => ctx.revert();
-    })();
-
-    return () => {
-      cancelled = true;
-      cleanup();
-    };
-  }, []);
-
   return (
-    <section
-      id="hero"
-      ref={sectionRef}
-      className="relative min-h-[100svh] overflow-hidden pt-8"
-    >
-      {/* Background image — zooms from 1.06 → 1 on mount, parallaxes on scroll */}
-      <motion.div
-        ref={bgRef}
-        className="absolute inset-0"
-        initial={{ scale: 1.06 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.6, ease: easing.out }}
-      >
-        <Image
-          src="/img/unsplash/1591073113125-e46713c829ed.jpg"
-          alt="Sunlit mango orchard at golden hour"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-      </motion.div>
-
-      {/* Overlays — strong left-side scrim for legibility, warm tint, vignette */}
-      <div className="absolute inset-0 pointer-events-none">
-        {/* Top-to-bottom darkening for top nav legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-[#1a0f00]/85" />
-        {/* Left-side scrim where the headline lives — pulls text out of the photo */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
-        {/* Warm gold/saffron tint for premium feel */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-saffron/25 via-transparent to-gold/15 mix-blend-soft-light" />
-        {/* Soft halo behind the headline */}
-        <div className="absolute left-0 right-0 top-1/3 h-96 bg-[radial-gradient(50%_50%_at_25%_50%,rgba(255,200,90,.30),transparent_70%)]" />
-        {/* Edge vignette */}
-        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_50%,transparent_35%,rgba(0,0,0,.55)_100%)]" />
+    <section id="top" className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#183b31] pt-24">
+      <Image src="/img/unsplash/1591073113125-e46713c829ed.jpg" alt="Sunlight filtering through a mango orchard" fill priority sizes="100vw" className="object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#102b24]/90 via-[#102b24]/55 to-[#102b24]/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#102b24]/60 via-transparent to-black/15" />
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-24 pt-20 sm:px-8 sm:pb-32 lg:px-10">
+        <p className="mb-5 inline-flex max-w-full items-center rounded-full border border-white/30 bg-white/10 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-orange-100 backdrop-blur-sm sm:px-4 sm:text-sm sm:tracking-[0.2em]">
+          Westmango Agro Exports LLP
+        </p>
+        <h1 className="max-w-4xl font-serif text-[2.35rem] font-medium leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-8xl">
+          From Konkan soil,
+          <span className="mt-2 block text-[#ffc45e]">to tables everywhere.</span>
+        </h1>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-xl">
+          Rooted in Ratnagiri and Raigad, we bring Alphonso mangoes and fruit products from our farms to customers and partners across India and the world.
+        </p>
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
+          <a href="#farms" className="rounded-full bg-[#c74e26] px-6 py-3.5 text-center text-sm font-semibold text-white shadow-lg transition hover:bg-[#a83c1b] sm:text-base">Explore our farms</a>
+          <a href="#brands" className="rounded-full border border-white/70 bg-white/10 px-6 py-3.5 text-center text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 sm:text-base">Meet our brands</a>
+        </div>
+        <div className="mt-10 grid max-w-2xl grid-cols-3 gap-2 border-t border-white/25 pt-5 text-white sm:mt-12 sm:gap-5 sm:pt-6">
+          <div className="min-w-0"><p className="font-serif text-xl leading-none sm:text-4xl">1985</p><p className="mt-1 text-[10px] uppercase leading-tight text-white/70 sm:text-xs">Established</p></div>
+          <div className="min-w-0"><p className="font-serif text-xl leading-none sm:text-4xl">600+</p><p className="mt-1 text-[10px] uppercase leading-tight text-white/70 sm:text-xs">Farm acres</p></div>
+          <div className="min-w-0"><p className="font-serif text-xl leading-none sm:text-4xl">22,000+</p><p className="mt-1 text-[10px] uppercase leading-tight text-white/70 sm:text-xs">Mango trees</p></div>
+        </div>
       </div>
-
-      {/* Mid-depth gold blob */}
-      <div className="absolute top-[15%] right-[10%] w-72 h-72 rounded-full bg-gold/30 blur-3xl pointer-events-none" />
-
-      {/* Content — single-viewport flex layout, no scroll required */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 min-h-[100svh] flex flex-col justify-center pt-24 pb-32 sm:pt-28 sm:pb-36 lg:pt-32 lg:pb-40">
-        <motion.div
-          className="max-w-3xl"
-          initial="hidden"
-          animate="show"
-          variants={staggerContainer(0.1, 0.1)}
-        >
-          {/* Eyebrow badge */}
-          <motion.div
-            variants={heroExtra}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-gold/50 backdrop-blur-md text-white text-[11px] sm:text-xs font-medium shadow-[0_8px_24px_rgba(244,163,0,0.25)]"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-gold animate-ping opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
-            </span>
-            Yeskay mango farms : growing since generations
-          </motion.div>
-
-          {/* Headline — sized to fit viewport, line-stagger, deep drop shadow */}
-          <motion.h1
-            className="mt-4 sm:mt-5 font-serif text-white text-[40px] leading-[1.02] sm:text-5xl lg:text-7xl font-semibold tracking-tight"
-            style={{
-              textShadow:
-                "0 2px 4px rgba(0,0,0,0.6), 0 8px 30px rgba(0,0,0,0.5), 0 0 60px rgba(244,163,0,0.15)",
-            }}
-            variants={staggerContainer(0.12, 0.2)}
-          >
-            <motion.span variants={heroWord} className="block">
-              Aamrit —
-            </motion.span>
-            <motion.span variants={heroWord} className="block">
-              Rooted in Nature,
-            </motion.span>
-            <motion.span variants={heroWord} className="block grad-text">
-              Ripened to Perfection.
-            </motion.span>
-          </motion.h1>
-
-          <motion.div
-            initial="hidden"
-            animate="show"
-            variants={staggerContainer(0.12, 0.6)}
-          >
-            <motion.p
-              variants={heroExtra}
-              className="mt-3 sm:mt-4 max-w-xl text-white text-base sm:text-lg leading-relaxed font-normal"
-              style={{ textShadow: "0 2px 12px rgba(0,0,0,0.55)" }}
-            >
-              From our farms across{" "}
-              <span className="font-semibold text-gold-200">
-                Ratnagiri &amp; Raigad
-              </span>{" "}
-              — handpicked, naturally ripened, and delivered straight to your
-              home.
-            </motion.p>
-
-            <motion.div
-              variants={heroExtra}
-              className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3 cta-halo"
-            >
-              <a
-                href="#packaging"
-                className="btn-gold animate-cta-pulse inline-flex items-center gap-2 text-white font-semibold px-6 py-3 sm:px-7 sm:py-3.5 rounded-full cursor-pointer text-sm sm:text-base"
-              >
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true">
-                  <use href="#i-cart" />
-                </svg>
-                Shop Mangoes
-              </a>
-              <a
-                href="#farms"
-                className="btn-ghost inline-flex items-center gap-2 text-white font-medium px-6 py-3 sm:px-7 sm:py-3.5 rounded-full cursor-pointer text-sm sm:text-base"
-              >
-                Explore Farms
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true">
-                  <use href="#i-arrow" />
-                </svg>
-              </a>
-            </motion.div>
-          </motion.div>
-
-          {/* Stat counters — compact, fit in viewport */}
-          <motion.dl
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: easing.out, delay: 1.1 }}
-            className="mt-7 sm:mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 max-w-2xl"
-          >
-            {[
-              { label: "Established", value: 1985, suffix: "" },
-              { label: "Farms", value: 12, suffix: "" },
-              { label: "Acres", value: 600, suffix: "+" },
-              { label: "Mango Trees", value: 22000, suffix: "+" },
-            ].map((stat) => (
-              <div key={stat.label} className="relative pl-3 sm:pl-4">
-                <span className="absolute left-0 top-1 bottom-1 w-px bg-gradient-to-b from-transparent via-gold to-transparent" />
-                <dt className="text-gold-200 text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.24em] font-semibold">
-                  {stat.label}
-                </dt>
-                <dd
-                  className="font-serif text-white text-2xl sm:text-3xl lg:text-4xl mt-1 sm:mt-1.5 leading-none"
-                  style={{
-                    textShadow:
-                      "0 2px 8px rgba(0,0,0,0.6), 0 0 32px rgba(244,163,0,0.4)",
-                  }}
-                >
-                  <CountUp
-                    to={stat.value}
-                    format={(n) =>
-                      n >= 1000
-                        ? n.toLocaleString("en-IN")
-                        : String(n)
-                    }
-                  />
-                  {stat.suffix && <span className="text-gold">{stat.suffix}</span>}
-                </dd>
-              </div>
-            ))}
-          </motion.dl>
-        </motion.div>
-      </div>
-
-      {/* Scroll indicator — positioned above wave divider */}
-      <a
-        href="#trust-strip"
-        aria-label="Scroll"
-        className="absolute z-10 left-1/2 -translate-x-1/2 bottom-[2.5rem] sm:bottom-[3rem] lg:bottom-[3.5rem] flex flex-col items-center gap-1.5 text-white/80 hover:text-white transition-colors"
-      >
-        <span className="text-[9px] sm:text-[10px] tracking-[0.32em] uppercase">Scroll</span>
-        <span className="w-[2px] h-6 sm:h-8 bg-white/25 relative overflow-hidden rounded-full">
-          <span className="absolute top-0 left-0 w-full h-1/3 bg-gold animate-drip" />
-        </span>
-      </a>
-
-      {/* Bottom wave divider */}
-      <svg
-        className="absolute bottom-0 inset-x-0 w-full h-12 lg:h-16 text-cream-50"
-        preserveAspectRatio="none"
-        viewBox="0 0 1440 80"
-        aria-hidden="true"
-      >
-        <path
-          fill="currentColor"
-          d="M0 60 Q240 20 480 50 T960 50 T1440 40 V80 H0 Z"
-        />
-      </svg>
     </section>
   );
 }

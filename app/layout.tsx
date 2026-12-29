@@ -21,26 +21,31 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
-  title:
-    "Aamrit — Premium Alphonso Mangoes from our farms in Ratnagiri & Raigad | Yeskay Mango Farms",
+  title: "Westmango Agro Exports LLP — Alphonso mango pulp, fruit products & exports",
   description:
-    "Direct from 600+ acres and 22,000+ trees across 12 family farms in Ratnagiri & Raigad — naturally ripened, hand-picked Alphonso mangoes. Yeskay Mango Farms — growing since generations, established 1985.",
+    "Westmango Agro Exports LLP, Rajapur, Ratnagiri. Wholesalers and retailers of Alphonso mango pulp, juices, jams, freeze-dried fruits and coconut products.",
   openGraph: {
-    title: "Aamrit — Rooted in Nature, Ripened to Perfection",
+    title: "Westmango Agro Exports LLP",
     description:
-      "Premium Alphonso mangoes from our owned orchards in Ratnagiri & Raigad. Established 1985.",
+      "From Konkan farms to wholesale, retail and export — Alphonso mango pulp and fruit products.",
   },
 };
 
 const organisationLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Aamrit",
+  name: "Westmango Agro Exports LLP",
   url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   description:
-    "Premium Alphonso mangoes from owned orchards in Ratnagiri & Raigad, Maharashtra.",
-  brand: { "@type": "Brand", name: "Aamrit" },
-  parentOrganization: { "@type": "Organization", name: "Yeskay Mango Farms" },
+    "Wholesalers and retailers of Alphonso mango pulp and fruit products, based in Rajapur, Ratnagiri.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Unit no. 1228, Dhopeshwar, Girmadevikond",
+    addressLocality: "Rajapur",
+    addressRegion: "Ratnagiri",
+    postalCode: "416702",
+    addressCountry: "IN",
+  },
 };
 
 export const viewport: Viewport = {

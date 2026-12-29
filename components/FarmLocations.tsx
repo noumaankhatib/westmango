@@ -50,7 +50,7 @@ const TERROIR = [
 
 export default function FarmLocations() {
   return (
-    <section id="farms" className="relative py-16 sm:py-20 bg-gradient-to-b from-cream-50 to-white overflow-hidden">
+    <section id="farms" className="relative scroll-mt-28 overflow-hidden bg-gradient-to-b from-cream-50 to-white py-16 sm:py-20">
       {/* Background decoration */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-gold/5 blur-[100px]" />
@@ -74,7 +74,7 @@ export default function FarmLocations() {
             <span className="grad-text">2</span> districts
           </h2>
           <p className="mt-3 text-charcoal/60 text-base sm:text-lg max-w-xl mx-auto">
-            Every mango traceable to our family-owned orchards in coastal Maharashtra
+            Every harvest traceable to our orchards in coastal Maharashtra
           </p>
         </motion.div>
 

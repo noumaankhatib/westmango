@@ -448,10 +448,10 @@ export default function IconSprite() {
             fontFamily="serif"
             fontStyle="italic"
             fontWeight="700"
-            fontSize="22"
+            fontSize="16"
             fill="#E07A00"
           >
-            Aamrit
+            Westmango
           </text>
           <text
             x="170"
