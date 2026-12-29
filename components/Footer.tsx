@@ -20,7 +20,7 @@ export default function Footer() {
             <p className="text-white text-[11px] font-semibold uppercase tracking-[0.22em]">Explore</p>
             <ul className="mt-4 space-y-2.5 text-white/70">
               {[
-                ["#top", "Banner"],
+                ["#top", "Home"],
                 ["#about", "About us"],
                 ["#farms", "Our farms"],
                 ["#brands", "Our brands"],
