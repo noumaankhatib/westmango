@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-12 gap-10">
           <div className="md:col-span-5">
             <a href="#top" className="inline-flex">
-              <Image src="/brands/westmango-logo.png" alt="Westmango Agro Exports LLP" width={220} height={88} className="h-16 w-auto rounded-md object-contain" />
+              <Image src="/brands/westmango-logo-white.png" alt="Westmango Agro Exports LLP" width={220} height={88} className="h-16 w-auto rounded-md object-contain" />
             </a>
             <p className="mt-5 text-white/70 max-w-md leading-relaxed">
               Wholesalers and retailers of Alphonso mango pulp, juices, jams, freeze-dried fruits and coconut products — rooted in Ratnagiri and Raigad.

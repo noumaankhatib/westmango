@@ -18,7 +18,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
       <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-white/70 bg-white/95 px-4 py-2.5 shadow-lg backdrop-blur-md sm:px-6">
         <a href="#top" aria-label="Westmango Agro Exports home" className="shrink-0">
-          <Image src="/brands/westmango-logo.png" alt="Westmango Agro Exports LLP" width={168} height={67} priority className="h-11 w-auto rounded-md object-contain sm:h-12" />
+          <Image src="/brands/westmango-logo-white.png" alt="Westmango Agro Exports LLP" width={168} height={67} priority className="h-11 w-auto rounded-md object-contain sm:h-12" />
         </a>
         <div className="hidden items-center gap-7 lg:flex">
           {LINKS.map(([href, label]) => (
