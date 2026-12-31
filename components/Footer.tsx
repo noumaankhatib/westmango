@@ -26,7 +26,6 @@ export default function Footer() {
                 ["#brands", "Our brands"],
                 ["#export", "Export"],
                 ["#certifications", "Certifications"],
-                ["#contact", "Contact us"],
               ].map(([href, label]) => (
                 <li key={href}>
                   <a href={href} className="inline-flex py-1 transition-colors hover:text-gold">{label}</a>

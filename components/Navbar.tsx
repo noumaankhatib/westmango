@@ -10,7 +10,6 @@ const LINKS = [
   ["#brands", "Our brands"],
   ["#export", "Export"],
   ["#certifications", "Certifications"],
-  ["#contact", "Contact us"],
 ];
 
 export default function Navbar() {
