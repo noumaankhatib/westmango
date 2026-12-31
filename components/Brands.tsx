@@ -10,7 +10,7 @@ const BRANDS = [
 
 export default function Brands() {
   return (
-    <section id="brands" className="scroll-mt-28 bg-white py-16 sm:py-28">
+    <section id="brands" className="scroll-mt-28 bg-white pt-6 pb-12 sm:pt-8 sm:pb-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#b84b28] sm:text-sm">Our brands</p>

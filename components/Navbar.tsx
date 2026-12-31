@@ -8,6 +8,8 @@ const LINKS = [
   ["#about", "About us"],
   ["#farms", "Our farms"],
   ["#brands", "Our brands"],
+  ["#export", "Export"],
+  ["#certifications", "Certifications"],
   ["#contact", "Contact us"],
 ];
 
@@ -20,7 +22,7 @@ export default function Navbar() {
         <a href="#top" aria-label="Westmango Agro Exports home" className="min-w-0 shrink">
           <Image src="/brands/westmango-logo-white.png" alt="Westmango Agro Exports LLP" width={168} height={67} priority className="h-10 w-auto max-w-[168px] rounded-md object-contain sm:h-12" />
         </a>
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-5 lg:flex">
           {LINKS.map(([href, label]) => (
             <a key={href} href={href} className="text-sm font-medium text-slate-700 transition-colors hover:text-orange-700">{label}</a>
           ))}

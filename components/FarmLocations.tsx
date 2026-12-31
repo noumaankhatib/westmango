@@ -50,7 +50,7 @@ const TERROIR = [
 
 export default function FarmLocations() {
   return (
-    <section id="farms" className="relative scroll-mt-28 overflow-hidden bg-gradient-to-b from-cream-50 to-white py-16 sm:py-20">
+    <section id="farms" className="relative scroll-mt-28 overflow-hidden bg-gradient-to-b from-cream-50 to-white pt-12 pb-6 sm:pt-16 sm:pb-8">
       {/* Background decoration */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-gold/5 blur-[100px]" />

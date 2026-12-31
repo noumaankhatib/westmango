@@ -12,7 +12,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-28 bg-[#faf7f0] py-16 sm:py-28">
+    <section id="contact" className="scroll-mt-28 bg-[#faf7f0] py-12 sm:py-16">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:gap-12 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-10">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#b84b28] sm:text-sm">Contact us</p>
