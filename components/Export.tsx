@@ -24,7 +24,8 @@ export default function Export() {
         {/* Hero */}
         <div className="relative overflow-hidden rounded-[1.5rem] shadow-xl sm:rounded-[2rem]">
           <Image src="/img/export/export-hero-sunrise.webp" alt="Alphonso mangoes in a Westmango wooden crate with an airplane, cargo ship, world globe and Konkan coastline" fill priority sizes="(max-width: 1280px) 100vw, 1200px" className="object-cover object-center" />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(10,32,26,1) 0%, rgba(10,32,26,1) 24%, rgba(10,32,26,0.82) 40%, rgba(10,32,26,0.45) 56%, rgba(10,32,26,0) 74%)" }} />
+          <div className="absolute inset-0 sm:hidden" style={{ background: "linear-gradient(to bottom, rgba(10,32,26,0.55) 0%, rgba(10,32,26,0.88) 26%, rgba(10,32,26,0.95) 100%)" }} />
+          <div className="absolute inset-0 hidden sm:block" style={{ background: "linear-gradient(to right, rgba(10,32,26,1) 0%, rgba(10,32,26,1) 24%, rgba(10,32,26,0.82) 40%, rgba(10,32,26,0.45) 56%, rgba(10,32,26,0) 74%)" }} />
           <div className="relative flex min-h-[420px] items-center px-6 py-12 sm:min-h-[480px] sm:px-12 sm:py-16 lg:min-h-[540px] lg:px-16">
             <div className="max-w-xl">
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#f6bf45] sm:text-sm">Export</p>
